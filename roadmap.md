@@ -9,5 +9,5 @@
 - [x] Prepare a Japanese-version plan and report language coverage issues
 - [x] Preserve the pre-Chinese-update version as a tracked rollback reference (Git tag creation is blocked)
 - [x] Request publication of the current Chinese Pricing update
-- [ ] Japanese version: site, Pricing, Download, Manual, sign-in, Profile and license messages (agreement text stays English)
+- [x] Japanese version: site, Pricing, Download, Manual, sign-in, Profile and license messages (agreement text stays English)
 - [ ] Publish the Japanese version
