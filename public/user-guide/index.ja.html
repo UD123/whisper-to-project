@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pose6d ユーザーガイド</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: oklch(0.966 0.0027 264.54); --panel: #ffffff; --text: oklch(0.21 0.0338 264.36);
+  --muted: oklch(0.52 0.02 264.36); --border: oklch(0.921 0.0042 264.54);
+  --accent: oklch(0.5305 0.2515 263.9); --accent-soft: color-mix(in oklab, oklch(0.5305 0.2515 263.9) 9%, white);
+  --code-bg: oklch(0.945 0.006 264.54); --note: oklch(0.5305 0.2515 263.9); --warn: #b26a00;
+  --warn-soft: #fff4e0; --ok: #2e7d32; --ok-soft: #e7f4e8; --shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+:root[data-theme="dark"] {
+  --bg: #15181d; --panel: #1d2128; --text: #e3e6eb; --muted: #9aa3b0; --border: #2e343e;
+  --accent: #7aa8f5; --accent-soft: #1e2d40; --code-bg: #252a33; --note: #7aa8f5; --warn: #f0b45a;
+  --warn-soft: #3a2f1c; --ok: #6cc070; --ok-soft: #1f3322; --shadow: 0 1px 3px rgba(0,0,0,.4);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased;
+  font: 15px/1.6 "Inter", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans JP", ui-sans-serif, system-ui, -apple-system, sans-serif; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre, kbd { font-family: "JetBrains Mono", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans JP", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--code-bg); padding: 12px 14px; border-radius: 8px; overflow-x: auto; line-height: 1.45; }
+pre code { background: none; padding: 0; }
+kbd { border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--panel); }
+
+/* layout */
+.layout { display: flex; min-height: 100vh; }
+.sidebar { position: sticky; top: 0; height: 100vh; width: 290px; flex: 0 0 290px; overflow-y: auto;
+  background: var(--panel); border-right: 1px solid var(--border); padding: 18px 14px 40px; }
+.brand { display: flex; align-items: center; gap: 10px; margin: 0 4px 14px; }
+.brand img { width: 34px; height: 34px; }
+.brand b { font-size: 17px; display: block; }
+.brand span { font-size: 12px; color: var(--muted); }
+.search { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--bg); color: var(--text); font: inherit; margin-bottom: 6px; }
+.search-info { font-size: 12px; color: var(--muted); min-height: 18px; margin: 0 4px 8px; }
+.toc { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.toc ul { list-style: none; margin: 0; padding: 0 0 0 14px; }
+.toc a { display: block; padding: 3px 8px; border-radius: 6px; color: var(--text); }
+.toc ul a { color: var(--muted); font-size: 13px; }
+.toc a:hover { background: var(--accent-soft); text-decoration: none; }
+.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.toc li.hidden { display: none; }
+.theme-btn { margin-top: 18px; width: 100%; padding: 7px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--bg); color: var(--text); cursor: pointer; font: inherit; font-size: 13px; }
+main { flex: 1; min-width: 0; padding: 28px 40px 80px; }
+.content { max-width: 1040px; margin: 0 auto; }
+.menu-btn { display: none; }
+
+/* text */
+h1 { font-size: 34px; line-height: 1.1; margin: 0 0 6px; font-weight: 600; letter-spacing: -0.03em; }
+h2 { font-size: 26px; margin: 52px 0 12px; padding-top: 8px; border-top: 1px solid var(--border); font-weight: 600; letter-spacing: -0.02em; }
+h3 { font-size: 18px; margin: 30px 0 8px; font-weight: 600; letter-spacing: -0.01em; }
+h4 { font-size: 15px; margin: 20px 0 6px; font-weight: 600; }
+h2 .anchor, h3 .anchor { opacity: 0; margin-left: 6px; font-weight: 400; }
+h2:hover .anchor, h3:hover .anchor { opacity: .6; }
+.lead { font-size: 17px; color: var(--muted); margin: 0 0 18px; }
+.meta { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+
+/* tables */
+.table-wrap { overflow-x: auto; margin: 12px 0 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+td:first-child { white-space: nowrap; }
+td.wrap { white-space: normal; }
+
+/* callouts */
+.callout { border-left: 4px solid var(--note); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+.callout.warn { border-color: var(--warn); background: var(--warn-soft); }
+.callout.ok { border-color: var(--ok); background: var(--ok-soft); }
+.callout > b:first-child { display: block; margin-bottom: 2px; }
+
+/* figures */
+figure { margin: 16px 0 22px; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: 8px;
+  box-shadow: var(--shadow); cursor: zoom-in; background: #2b2b2b; }
+figure.small img { max-width: 620px; }
+figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; align-items: center;
+  justify-content: center; z-index: 50; cursor: zoom-out; padding: 20px; }
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 100%; max-height: 100%; border-radius: 6px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 14px 0; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.card b { display: block; margin-bottom: 4px; }
+.card span { font-size: 13px; color: var(--muted); }
+.steps { counter-reset: s; padding-left: 0; list-style: none; }
+.steps > li { counter-increment: s; position: relative; padding-left: 36px; margin: 8px 0; }
+.steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 24px; height: 24px;
+  border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; }
+mark { background: #ffe36e; color: #000; border-radius: 2px; }
+
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .sidebar { position: fixed; z-index: 40; left: 0; top: 0; transform: translateX(-100%); transition: transform .2s; box-shadow: var(--shadow); }
+  .sidebar.open { transform: none; }
+  main { padding: 16px 16px 60px; }
+  .menu-btn { display: inline-block; position: sticky; top: 8px; z-index: 30; margin-bottom: 10px; padding: 6px 12px;
+    border: 1px solid var(--border); border-radius: 8px; background: var(--panel); color: var(--text); font: inherit; }
+  h1 { font-size: 26px; }
+  td:first-child { white-space: normal; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="目次">
+  <div class="brand"><img src="img/favicon.png" alt=""><div><b>pose6d</b><span>ユーザーガイド · v01.06</span></div></div>
+  <input class="search" id="search" type="search" placeholder="ガイド内を検索…  ( / )" aria-label="検索">
+  <div class="search-info" id="search-info"></div>
+  <ul class="toc" id="toc"></ul>
+  <button class="theme-btn" id="theme-btn" type="button">ライト／ダーク切り替え</button>
+</nav>
+
+<main>
+<button class="menu-btn" id="menu-btn" type="button">☰ 目次</button>
+<div class="content" id="content">
+
+<h1>pose6d — ユーザーガイド</h1>
+<p class="lead"><b>pose6d</b> はカメラ画像から物体を見つけ、ロボットアームがピッキングできるように完全な6D姿勢（位置と向き）を出力します。数枚の画像にラベルを付けて新しい物体を教示すると、キーポイント検出ネットワークが学習され、それ以降はその物体のすべてのインスタンスをライブで検出し、TCP/IP経由で姿勢をロボットへ送信します。</p>
+<p class="meta">このガイドでは<b>デスクトップアプリケーションのすべてのコントロール</b>について、機能、値の保存先、推奨される既定値、変更すべき場面を説明します。設定ファイル、ロボット通信プロトコル、アプリケーションが書き出すファイルについても記載しています。</p>
+
+<figure>
+  <img src="img/validation-axis.png" alt="Validation タブ：6個の木製レンガ。それぞれの原点に赤／緑／青の姿勢軸が描画されている">
+  <figcaption>Validation タブでサンプル物体 <code>bricks-15</code> の6つのインスタンスを検出している様子。赤／緑／青の各軸が、推定された6D姿勢1つを表します。</figcaption>
+</figure>
+
+<!-- ============================================================ -->
+<h2 id="getting-started">はじめに</h2>
+
+<h3 id="launching">アプリの起動</h3>
+<p>同じアプリケーションを3通りの方法で実行できます：</p>
+<div class="table-wrap"><table>
+<tr><th>方法</th><th>コマンド</th><th>用途</th></tr>
+<tr><td>ソースから</td><td class="wrap">プロジェクト環境を有効にした状態で、<code>pose6d</code> フォルダから <code>python main_app.py</code>（開発用PCでは <code>C:\Work\Envs\qtgui</code>）</td><td class="wrap">開発、ラベリング、学習</td></tr>
+<tr><td>配布版 exe</td><td class="wrap"><code>pose6d.exe</code>（<code>main_app_deploy.py</code> でビルド。エントリーポイントは <code>main_app_wrapper.py</code>）</td><td class="wrap">ロボット横の生産用PC</td></tr>
+<tr><td>Webインターフェース</td><td class="wrap"><code>python -m webapp</code> を実行し、<code>http://127.0.0.1:5000/</code> を開く</td>
+<td class="wrap">簡易的な検出テストとリモート表示。ラベリングと学習はできません。</td></tr>
+</table></div>
+
+<p>ソースからのインストール（Windows）：</p>
+<pre><code>python -m venv C:\Work\Envs\qtgui
+C:\Work\Envs\qtgui\Scripts\activate.bat
+pip install torch torchvision            # or the CUDA build: --index-url https://download.pytorch.org/whl/cu118
+pip install -r requirements.txt</code></pre>
+<div class="callout"><b>注記</b><code>pyrealsense2</code> は Intel RealSense カメラ（動作確認済みモデルは D435 / D455 / D580）でのみ必要です。通常のUSBウェブカメラはこれなしで動作します。</div>
+
+<h3 id="source-vs-deployed">ソースモードと配布モード</h3>
+<p>アプリケーションは起動時に、ソースから実行されているか、配布版（<code>pose6d.exe</code>、または <code>pose6d_deploy</code> 内の Cython コンパイル済みモジュール）かを判定し、動作が少し変わります：</p>
+<div class="table-wrap"><table>
+<tr><th>動作</th><th>ソース</th><th>配布版</th></tr>
+<tr><td>起動時のライセンス確認</td><td>スキップ</td><td class="wrap">確認します。<a href="#license">License</a> を参照。</td></tr>
+<tr><td>コンソールログ</td><td>すべて（DEBUG 以上）</td><td>警告とエラーのみ</td></tr>
+<tr><td>ログファイル</td><td>なし</td><td class="wrap">exe と同じ場所の <code>logs\pose6d.log</code>（INFO 以上、5 MB × 4ファイル）。そのフォルダに書き込めない場合：<code>%LOCALAPPDATA%\pose6d\logs</code>。</td></tr>
+<tr><td>Validation のデバッグオーバーレイ</td><td>表示</td><td class="wrap"><b>Show Heatmap</b> と <b>Show Joints</b> は非表示</td></tr>
+</table></div>
+<p>テストやサポート用に、2つの環境変数でこの動作を上書きできます：</p>
+<div class="table-wrap"><table>
+<tr><th>変数</th><th>値</th><th>効果</th></tr>
+<tr><td><code>POSE6D_DEPLOY_MODE</code></td><td><code>frozen</code> · <code>cython</code> · <code>source</code></td><td class="wrap">自動判定の代わりにモードを強制します</td></tr>
+<tr><td><code>POSE6D_LOG_DIR</code></td><td>フォルダのパス</td><td class="wrap">配布版のログファイルを代わりにそのフォルダへ書き込みます</td></tr>
+</table></div>
+
+<h3 id="layout">画面構成とナビゲーション</h3>
+<p>メインウィンドウにはタブが並んでいます。通常の作業順に並んでいます：</p>
+<div class="table-wrap"><table>
+<tr><th>タブ</th><th>目的</th></tr>
+<tr><td><a href="#workflow">📈 Workflow</a></td><td class="wrap">手順ごとの概要。物体の作成・選択、カメラ／ロボット／通信の基本的な選択</td></tr>
+<tr><td><a href="#camera-setup">📷 Camera Setup</a></td><td class="wrap">カメラの接続、画像の撮影、カメラレンズのキャリブレーション（内部パラメータ）</td></tr>
+<tr><td><a href="#object-teaching">🖊️ Object Teaching</a></td><td class="wrap">画像上のキーポイントにラベルを付け、検出モデルを学習</td></tr>
+<tr><td><a href="#validation">🔍 Validation</a></td><td class="wrap">学習済みモデルをカメラ、画像、フォルダ、動画に対して実行し、結果をロボットへ送信</td></tr>
+<tr><td><a href="#robot-setup">📐 Robot Setup</a></td><td class="wrap">カメラとロボットのハンドアイキャリブレーション</td></tr>
+<tr><td><a href="#communication">📡 Communication</a></td><td class="wrap">ロボットサーバーとテストクライアント、全パケットのライブモニター</td></tr>
+<tr><td><a href="#settings">⚙️ Settings</a></td><td class="wrap">アクティブな物体の <code>object_config.json</code> をフォームで編集</td></tr>
+<tr><td><a href="#results">📊 Results &amp; Logs</a></td><td class="wrap">結果一覧（現在はプレースホルダー）</td></tr>
+<tr><td><a href="#license">🔑 License</a></td><td class="wrap">ライセンスの状態と認証</td></tr>
+</table></div>
+
+<h3 id="data-folders">データの保存場所</h3>
+<p>1つの物体に属するものはすべて、1つの<b>物体フォルダ</b>に保存されます。既定では <code>data\objects\</code> の下です：</p>
+<pre><code>data\objects\bricks-15\
+  object_config.json   ← the object's settings: keypoints, camera, detection (see <a href="#config-reference">reference</a>)
+  images\              ← captured images, plus one &lt;image&gt;.json label file next to each labeled image
+  models\              ← trained checkpoints keypoint_group_model_NNNN.pth
+  cameras\             ← calibration.json (camera intrinsics)
+  results\             ← benchmark / evaluation output
+  labels\              ← reserved
+  robots\              ← reserved</code></pre>
+<p>物体に紐づかないアプリケーション全体の状態は、<code>pose6d</code> フォルダの <code>pose6d_config.json</code> に保存されます（最後に選択した物体、既定のカメラタイプ、通信アドレス）。このファイルはマシンごとのもので、初回起動時に作成され、配布物には含まれません。</p>
+
+<!-- ============================================================ -->
+<h2 id="concepts">概念と用語</h2>
+<div class="table-wrap"><table>
+<tr><th>用語</th><th>意味</th></tr>
+<tr><td>Object（物体）</td><td class="wrap">ロボットがピッキングする部品の種類1つ。たとえば木製のレンガ。物体フォルダとして保存されます。</td></tr>
+<tr><td>Keypoint / target point（キーポイント／ターゲットポイント）</td><td class="wrap">物体上の名前付きの特徴点（コーナー、エッジの中点など）。物体自身の座標系における3D座標（ミリメートル）が既知です。<code>bricks-15</code> には13点あります：コーナー <code>t1–t4</code>（上面）、<code>b1–b4</code>（底面）、エッジの中点 <code>c12 c23 c34 c14</code>、上面中心 <code>tc</code>。</td></tr>
+<tr><td>Object Id（インスタンス）</td><td class="wrap">1枚の画像に同じ物体が複数写ることがあります。ラベリング時にそれぞれに固有のID（1, 2, 3 …）を付け、検出ではインスタンスごとに1つの結果が出力されます。</td></tr>
+<tr><td>Label（ラベル）</td><td class="wrap">1枚の画像上でのキーポイントのピクセル位置。<code>&lt;image&gt;.json</code> に保存されます。</td></tr>
+<tr><td>Model（モデル）</td><td class="wrap">学習済みのキーポイントネットワーク <code>models\keypoint_group_model_NNNN.pth</code>（NNNN = エポック）。最も大きい番号が検出と追加学習に使われます。</td></tr>
+<tr><td>Pose（姿勢）</td><td class="wrap">カメラに対する物体の位置と向き：<b>tvec</b> = 並進 (x, y, z)（ミリメートル）、<b>rvec</b> = ロドリゲス回転ベクトルによる回転（ラジアン、軸 × 角度）。検出したキーポイントとその3D座標からPnPで計算されます。</td></tr>
+<tr><td>Quality（品質）</td><td class="wrap">検出したキーポイントが物体モデルにどれだけ合っているかを示す0〜1のスコア。1に近いほどよく一致しています。サンプル物体の良好な検出では約0.97〜0.99です。</td></tr>
+<tr><td>Intrinsics（内部パラメータ）</td><td class="wrap">カメラのレンズパラメータ（焦点距離、画像中心、歪み）。カメラキャリブレーションで求めます。正しい姿勢を得るために必要です。</td></tr>
+<tr><td>Hand-eye calibration（ハンドアイキャリブレーション）</td><td class="wrap">ロボットのフランジに対するカメラの位置（アーム搭載カメラ）を求め、姿勢をロボット座標へ変換できるようにすること。</td></tr>
+</table></div>
+
+<!-- ============================================================ -->
+<h2 id="workflow">📈 Workflow（ワークフロー）</h2>
+<p>全工程のチェックリストです。左の列に7つのステップが表示され（緑 = 完了、青 = 現在）、右側に現在のステップの説明と、ステップによってはそのコントロールが表示されます。下部の <b>Previous Step</b> / <b>Next Step</b> で移動します。ステップ4と7には専用のコントロールがありません。Validation タブと Results タブを使用してください。</p>
+
+<h3 id="wf-init">ステップ1 · Initialize Project（プロジェクトの初期化）</h3>
+<figure><img src="img/workflow-1-init.png" alt="Workflow ステップ1：Current Object のパスと、Select Object、Select Multiple、Create New の各ボタン"></figure>
+<div class="table-wrap"><table>
+<tr><th>コントロール</th><th>機能</th></tr>
+<tr><td>Current Object</td><td class="wrap">アクティブな物体フォルダのパス。すべてのタブがこの物体を対象に動作します。起動時に前回のセッションから復元されます。</td></tr>
+<tr><td><b>Select Object …</b></td><td class="wrap">フォルダ選択ダイアログ。既存の物体フォルダを選ぶと、すべてのタブでアクティブな物体になります。</td></tr>
+<tr><td><b>Create New …</b></td><td class="wrap"><i>Create New Object</i> ダイアログ（下図）を開き、新しい物体フォルダを作成します。</td></tr>
+<tr><td><b>Select Multiple …</b></td><td class="wrap">複数の物体を同時に扱うための機能です。現在は同じ <i>Create New Object</i> ダイアログが開きます（<a href="#known-limitations">既知の制限</a>を参照）。</td></tr>
+</table></div>
+<figure class="small"><img src="img/dialog-new-object.png" alt="Parent Folder と Object Name がある Create New Object ダイアログ">
+<figcaption>Create New Object：<b>Parent Folder</b>（既定は <code>data\objects</code>、<b>Browse…</b> で変更）と <b>Object Name</b>。</figcaption></figure>
+<p><b>OK</b> を押すと、標準のサブフォルダと既定の <code>object_config.json</code> を含む <code>&lt;parent&gt;\&lt;name&gt;\</code> が作成され、アクティブな物体になります。</p>
+<div class="callout warn"><b>新しい物体は仮の形状から始まります</b>新しい物体には、実際の物体ではなく9点の立方体（<code>A1–A8</code>、<code>TC</code>）がキーポイントとして設定されます。<a href="#object-teaching">Object Teaching</a> で点の名前を変更し、実際の座標を設定してください（ターゲットポイントをダブルクリック）。点の<i>数</i>や <b>Show Shape</b> で使う面を変更するには、ラベリングを始める前に <a href="#settings">Settings</a> タブで <code>point_names</code> / <code>point_coord</code> / <code>point_faces</code> を編集します。</div>
+
+<h3 id="wf-camera">ステップ2 · Setup &amp; Calibrate Camera（カメラの設定とキャリブレーション）</h3>
+<figure><img src="img/workflow-2-camera.png" alt="Workflow ステップ2：Camera Type のドロップダウン"></figure>
+<div class="table-wrap"><table>
+<tr><th>コントロール</th><th>機能</th></tr>
+<tr><td>Camera Type</td><td class="wrap"><code>pose6d_config.json</code> の既定のカメラタイプ（<code>camera_type</code>）。実際に開くカメラは <a href="#camera-setup">Camera Setup</a> で物体ごとに設定するため、両者は異なる場合があります。</td></tr>
+</table></div>
+
+<h3 id="wf-object">ステップ3 · Teaching Object Model（物体モデルの教示）</h3>
+<figure><img src="img/workflow-3-object.png" alt="Workflow ステップ3：Object と Object Type のドロップダウン"></figure>
+<div class="table-wrap"><table>
+<tr><th>コントロール</th><th>機能</th></tr>
+<tr><td>Object</td><td class="wrap">objects ディレクトリ内の有効な物体フォルダすべて。選択するとアクティブな物体になります（<b>Select Object</b> と同じ）。</td></tr>
+<tr><td>Object Type</td><td class="wrap">物体モデルの種類：<code>CHESSBOARD</code>、<code>BOX</code>、<code>KEYPOINT</code>、<code>POSE</code>、<code>SKELETON</code>。物体の <code>object_config.json</code> に即座に書き込まれます。<code>bricks-15</code> のような学習済みキーポイント物体は <code>POSE</code> を使用します。ロボット用の6D姿勢を出力するのはこの種類だけです。</td></tr>
+</table></div>
+
+<h3 id="wf-robot">ステップ5 · Camera Robot Calibration（カメラ–ロボット キャリブレーション）</h3>
+<figure><img src="img/workflow-5-robot.png" alt="Workflow ステップ5：Robot Type と Camera Position のドロップダウン"></figure>
+<div class="table-wrap"><table>
+<tr><th>コントロール</th><th>値</th><th>機能</th></tr>
+<tr><td>Robot Type</td><td class="wrap"><code>UR KUKA TM ABB FANUC YASKAWA DENSO DOBOT OTHER</code></td><td class="wrap">ロボットのブランド。<code>pose6d_config.json</code> に <code>robot_type</code> として保存されます</td></tr>
+<tr><td>Camera Position</td><td class="wrap"><code>Moving (On Arm)</code> · <code>Static</code></td><td class="wrap">カメラをロボットアームに搭載するか、セル内に固定するか。<code>camera_position</code> として保存されます</td></tr>
+</table></div>
+<p>キャリブレーション自体は <a href="#robot-setup">Robot Setup</a> で実行します。</p>
+
+<h3 id="wf-comm">ステップ6 · Robot Communication（ロボット通信）</h3>
+<figure><img src="img/workflow-6-comm.png" alt="Workflow ステップ6：IP、ポート、プロトコルの各フィールドと Test Connection ボタン"></figure>
+<div class="table-wrap"><table>
+<tr><th>コントロール</th><th>既定値</th><th>機能</th></tr>
+<tr><td>This computer IP / Port</td><td><code>0.0.0.0</code> / <code>5000</code></td><td class="wrap">ローカルアドレス。<code>local_ip</code> / <code>local_port</code> として保存されます</td></tr>
+<tr><td>Destination IP / Port</td><td><code>127.0.0.1</code> / <code>5000</code></td><td class="wrap">ロボットコントローラのアドレス。<code>remote_ip</code> / <code>remote_port</code> として保存されます</td></tr>
+<tr><td>Protocol</td><td><code>TCP-IP</code></td><td class="wrap"><code>TCP-IP</code> または <code>MODBUS</code></td></tr>
+<tr><td><b>Test Connection</b></td><td></td><td class="wrap">フィールドを保存し、送信先へのTCP接続を2秒間試みます。ボタンは <b>Connection OK</b>（緑）または <b>Connection Failed</b>（赤）に変わります。MODBUS のテストは未実装で、常に失敗と表示されます。</td></tr>
+</table></div>
+<div class="callout"><b>注記</b>これらのアドレスはロボットコントローラを表します。検出結果をロボットへ送る姿勢サーバーは、<a href="#communication">Communication</a> タブまたは <a href="#val-output">Validation → Output</a> から起動し、独自のアドレス（既定は <code>127.0.0.1:5005</code>）を持ちます。</div>
+
+<!-- ============================================================ -->
+<h2 id="camera-setup">📷 Camera Setup（カメラ設定）</h2>
+<p>カメラを接続し、ライブ画像を確認し、ラベリング用の画像を撮影し、カメラレンズをキャリブレーションします。</p>
+<figure><img src="img/camera-setup.png" alt="Camera Setup タブ：カメラ設定、キャリブレーションパネル、テーブル上のレンガのライブ画像"></figure>
+
+<h3 id="cam-settings">Camera Settings（カメラ設定項目）</h3>
+<div class="table-wrap"><table>
+<tr><th>コントロール</th><th>値</th><th>機能／ガイド</th></tr>
+<tr><td>Camera Type</td><td class="wrap"><code>REALSENSE WEBCAM0 WEBCAM1 BASLER IDS FLIR DALSA GENICAM OTHER</code></td><td class="wrap">使用するカメラドライバー。RealSense、ウェブカメラ、Basler には専用ドライバーがあります。その他の項目は現在、汎用ウェブカメラ（OpenCV）ドライバーで開きます。物体ごとに <code>camera_parameters.camera_type</code> に保存されます。</td></tr>
+<tr><td>Resolution</td><td><code>1280x720</code> · <code>640x480</code> · <code>640x360</code></td><td class="wrap">要求する撮影サイズ。大きいほど細部が写りますが、検出は遅くなります。内部パラメータは解像度に依存するため、変更後はカメラを再キャリブレーションしてください。</td></tr>
+<tr><td>Exposure</td><td class="wrap"><code>330 100 200 500 1000 2000 5000</code>、または値を入力</td><td class="wrap">カメラ固有の単位での露光。接続中は即座に反映されます。動く部品がぶれる場合は下げ、暗いセルでは上げてください。</td></tr>
+<tr><td><b>💡 Projector: ON/OFF</b></td><td></td><td class="wrap">RealSense のIRドットプロジェクター。ラベリングする画像にドットパターンが写り込む場合はオフにします。</td></tr>
+<tr><td>Saved Image Format</td><td><code>RGB Left Right Depth RGD LRD All</code></td><td class="wrap"><b>Save Image</b> が書き出すストリーム。ラベリングには <code>RGB</code> を使用します。Left/Right/Depth には RealSense カメラが必要です。</td></tr>
+<tr><td><b>📂 Load Init File</b></td><td></td><td class="wrap"><code>.ini</code> 設定ファイル用のファイルダイアログを開きます。読み込みは未実装です。</td></tr>
+</table></div>
+
+<h3 id="cam-capture">画像の撮影</h3>
+<ol class="steps">
+<li>先に物体を選択します（<a href="#wf-init">Workflow、ステップ1</a>）。画像はその物体のフォルダに保存されます。</li>
+<li>Camera Type、Resolution、Exposure を設定し、<b>🟢 Connect Camera</b> をクリックします。右側にライブ画像が表示され、ボタンが赤（<b>🔴 Disconnect Camera</b>）に変わります。</li>
+<li>視点ごとに <b>🖼️ Save Image</b> をクリックします。撮影の合間に物体とカメラを動かしてください。位置、角度、照明、部分的な遮蔽を変えるほど、モデルが堅牢になります。</li>
+</ol>
+<p>画像は <code>&lt;format&gt;_YYYYMMDD_HHMMSS.png</code>（例：<code>rgb_20261028_141502.png</code>）という名前で物体の <code>images\</code> フォルダに保存されます。キャリブレーションパネルの <b>Select Image Folder</b> でフォルダを選んだ場合は、そのフォルダに保存されます。</p>
+<div class="callout"><b>画像は何枚必要？</b>サンプル物体 <code>bricks-15</code> は、それぞれ複数のレンガが写ったラベル付き画像14枚で学習しました。まず変化をつけた10〜20枚から始め、検出が弱い箇所について画像を追加してください。</div>
+
+<h3 id="cam-calibration">Camera Calibration（カメラキャリブレーション）</h3>
+<p>印刷したチェスボード（<code>doc\checkerboard_pattern.pdf</code>）の写真からカメラの内部パラメータを計算します。</p>
+<div class="table-wrap"><table>
+<tr><th>コントロール</th><th>値</th><th>意味／ガイド</th></tr>
+<tr><td>Calibration Pattern</td><td class="wrap"><code>6x9 7x10 4x11 5x5</code>、または <code>NxM</code> を入力</td><td class="wrap">チェスボードの<b>内側コーナー</b>の数（列 × 行）。マスの数ではありません。</td></tr>
+<tr><td>Square size (mm)</td><td class="wrap"><code>10 20 30 50 100 200 300</code>、または値を入力</td><td class="wrap">印刷した1マスの辺の長さ。印刷物を実測します。キャリブレーションのスケールを決めます。</td></tr>
+<tr><td><b>📁 Select Image Folder</b></td><td></td><td class="wrap">チェスボードの写真が入ったフォルダ。<b>Images</b> に一覧表示されます。クリックすると表示します。</td></tr>
+<tr><td><b>🛠️ Calibrate</b></td><td></td><td class="wrap">フォルダ内のすべての画像でキャリブレーションを実行します。</td></tr>
+</table></div>
+<div class="callout ok"><b>期待される結果</b><i>Calibration Complete</i> というメッセージ。カメラ行列と歪み係数は、物体の <code>object_config.json</code> と、検出時に読み込まれる <code>cameras\calibration.json</code> に書き込まれます。</div>
+<p>ボードが画像のさまざまな部分を占め、さまざまな角度に傾いた写真を15〜25枚撮影します。パターンやマスのサイズが不正な場合は <i>Bad Pattern</i> / <i>Bad Square Size</i>、使用できる画像が少なすぎる場合は <i>Calibration Failed</i> と表示されます。</p>
+
+<!-- ============================================================ -->
+<h2 id="object-teaching">🖊️ Object Teaching（物体の教示）</h2>
+<p>画像上で各キーポイントの位置をマークし、オーバーレイでラベルを確認し、モデルを学習します。</p>
+<figure><img src="img/teaching-labels.png" alt="Object Teaching タブ：6個のレンガに色分けされたラベル付きキーポイントがある画像と、座標付きのターゲットポイント一覧"></figure>
+
+<h3 id="teach-controls">コントロール</h3>
+<div class="table-wrap"><table>
+<tr><th>コントロール</th><th>機能</th></tr>
+<tr><td><b>🖱️ Select Object</b></td><td class="wrap">別の物体フォルダに切り替えます。フォルダに有効な <code>object_config.json</code> がない場合は <i>Invalid Object</i> と表示されます。</td></tr>
+<tr><td>Object Id</td><td class="wrap">ラベリング中のインスタンス番号（1〜20）。インスタンスごとに異なる色で描画されます。画像内に見える物体のコピーすべてに、異なるIDでラベルを付けてください。</td></tr>
+<tr><td><b>❌ Delete Object</b></td><td class="wrap">選択した Object Id のすべての点を現在の画像から削除します。</td></tr>
+<tr><td>Target Points</td><td class="wrap">物体のキーポイントと、その3D座標（mm）。選択中の点が、次のクリックで配置される点です。点を<b>ダブルクリック</b>すると、名前や X/Y/Z を変更できます。これはこの画像のラベルではなく、すべての画像に対する物体モデルを変更します。</td></tr>
+<tr><td><b>🗑️ Clear Points</b></td><td class="wrap">現在の画像からすべての点を削除します（<b>Save Points</b> を押すまで保存されません）。</td></tr>
+<tr><td><b>💾 Save Points</b></td><td class="wrap">点を画像と同じ場所の <code>&lt;image&gt;.json</code> に書き込み、画像を緑色で表示します。</td></tr>
+<tr><td><b>➖ Delete Point</b></td><td class="wrap">選択した Target Point を物体モデルから削除します。<a href="#target-points">ターゲットポイントの追加と削除</a>を参照。</td></tr>
+<tr><td><b>➕ Add Point</b></td><td class="wrap">新しい Target Point を物体モデルに追加します。<a href="#target-points">ターゲットポイントの追加と削除</a>を参照。</td></tr>
+<tr><td><b>📁 Select Image Folder</b></td><td class="wrap">Images リストに表示する画像のフォルダ（既定：物体の <code>images\</code>）。</td></tr>
+<tr><td>Images</td><td class="wrap">クリックで読み込みます。ラベル付き画像（<code>.json</code> が保存済み）は<b>緑色</b>で表示されます。</td></tr>
+<tr><td><b>📐 Show Axis</b></td><td class="wrap">ラベルから各インスタンスの姿勢を計算し、座標軸を描画します（X 赤、Y 緑、Z 青）。</td></tr>
+<tr><td><b>🔷 Show Shape</b></td><td class="wrap">同様ですが、物体の面（<code>point_faces</code>）を輪郭線として描画します。</td></tr>
+<tr><td><b>🚀 Train Model</b></td><td class="wrap">学習を開始または停止します。<a href="#training">学習</a>を参照。</td></tr>
+</table></div>
+
+<h3 id="labeling">画像のラベリング</h3>
+<ol class="steps">
+<li><b>Object Id</b> を選び（1から始めます）、<b>Images</b> リストの画像をクリックします。</li>
+<li><b>Target Points</b> の行をクリックするか、そのまま始めます。最初の点があらかじめ選択されています。</li>
+<li>画像上のキーポイントの位置を<b>左クリック</b>します。十字とラベルが表示され、選択が次の点へ移るので、物体全体を順番にクリックしていけます。</li>
+<li>点の近くを<b>右クリック</b>すると、その点を削除します。</li>
+<li>画像内の物体の他のコピーそれぞれについて、次の Object Id で繰り返します。</li>
+<li><b>💾 Save Points</b> をクリックします。</li>
+</ol>
+<p>実際に見える点だけにラベルを付けます。隠れたコーナーは省きます。緑色の画像を読み込むと保存済みの点が表示されるので、修正して再保存できます。</p>
+
+<h3 id="target-points">ターゲットポイントの追加と削除</h3>
+<p>Target Points リストが物体モデルそのものです（キーポイント名とその3D座標（mm））。<b>Add Point</b> と <b>Delete Point</b> はこのモデルを変更し、物体の <code>object_config.json</code>（<code>point_names</code>、<code>point_coord</code>）に直接保存します。<b>Save Points</b> は不要です。先に物体を選択してください。</p>
+<figure class="small"><img src="img/dialog-add-point.png" alt="ターゲットポイント追加ダイアログ：ラベル名の候補 P14 と X、Y、Z 座標フィールド（mm）"><figcaption>➕ Add Point：名前と、物体上での点の位置（mm）を入力します。</figcaption></figure>
+<div class="table-wrap"><table>
+<tr><th>ボタン</th><th>機能</th></tr>
+<tr><td><b>➕ Add Point</b></td><td class="wrap">空いている名前の候補（<code>A1</code>…<code>A8</code> の次は <code>A9</code>、それ以外は <code>P&lt;n&gt;</code>）と X/Y/Z（mm）を入力するダイアログを開きます。<b>OK</b> を押すとリストの<b>末尾</b>に点が追加されるため、既存の点の順序は変わりません。空の名前や使用済みの名前は拒否されます。新しい点が選択された状態になるので、すぐにラベリングを始められます。</td></tr>
+<tr><td><b>➖ Delete Point</b></td><td class="wrap">確認のうえ、リストで選択した点を削除します。その点は <code>point_faces</code>（残りが3点未満になった面は削除されます）、現在の画像のラベル、および画像フォルダ内のすべての <code>&lt;image&gt;.json</code> からも削除されます。</td></tr>
+</table></div>
+<div class="callout warn"><b>点を変更したら再学習してください。</b>点を追加または削除するとキーポイントの数が変わるため、変更前に学習したモデルは物体と一致しなくなります。画像上で新しい点にラベルを付けてから、もう一度学習してください。削除は元に戻せません。古いラベルが必要になる可能性がある場合は、先に物体フォルダをコピーしてください。</div>
+
+<h3 id="teach-overlays">オーバーレイによるラベルの確認</h3>
+<p>ラベリング後に <b>Show Axis</b> または <b>Show Shape</b> をオンにします。軸が物体のコーナーに乗り、輪郭線がエッジと一致していれば、ラベル、3D座標、カメラキャリブレーションが整合しています。</p>
+<figure><img src="img/teaching-axis.png" alt="各レンガに姿勢軸が描画されたラベル付き画像"><figcaption>Show Axis：ラベル付きインスタンスごとに姿勢の軸を1つ表示。</figcaption></figure>
+<figure><img src="img/teaching-shape.png" alt="各レンガに面の輪郭線が描画されたラベル付き画像"><figcaption>Show Shape：<code>point_faces</code> で定義した面を、計算した姿勢で投影して表示。</figcaption></figure>
+<div class="callout warn"><b>インスタンスに何も描画されない場合</b>インスタンスには少なくとも4つのラベル付き点が必要です。再投影誤差が5 pxを超える場合もオーバーレイは省略されます（ログに警告が出ます）。これは通常、点のラベル付けの誤り、3D座標の誤り、またはカメラキャリブレーションの欠落や誤りを意味します。</div>
+
+<h3 id="training">学習</h3>
+<figure><img src="img/teaching-training.png" alt="画像上の学習プログレスバー：500エポック中120、24パーセント、損失と誤差の減少"><figcaption>学習の実行中は、画像上のプログレスバーにエポック、進捗率、現在の損失、誤差の減少量が表示されます。</figcaption></figure>
+<ol class="steps">
+<li>ラベル付きの物体を選択した状態で、<b>🚀 Train Model</b> をクリックします。</li>
+<li>物体にまだモデルがない場合は、<i>No Model Found → start training?</i> を確認します。モデルがある場合は、<i>Model Exists → retrain it?</i> で最初からやり直さずに最新のチェックポイントから続行します。</li>
+<li>学習はバックグラウンドで実行され、アプリは引き続き使用できます。ボタンの表示は <b>🛑 Stop Training</b> になります。</li>
+<li>途中で止めるには、もう一度クリックします。現在のエポックでモデルを保存するかどうかを尋ねられます（<i>Save Partial Model</i>）。</li>
+</ol>
+<div class="table-wrap"><table>
+<tr><th>設定</th><th>場所</th><th>既定値</th><th>意味</th></tr>
+<tr><td>Epochs</td><td><code>detection_parameters.n_epochs</code></td><td>100</td><td class="wrap">学習画像を通す回数。新規学習と各再学習に適用されます</td></tr>
+<tr><td>Learning rate</td><td><code>detection_parameters.lr</code></td><td>0.0001</td><td class="wrap">オプティマイザのステップ幅。学習が発散しない限り変更しないでください。</td></tr>
+<tr><td>Image scale</td><td><code>detection_parameters.image_scale</code></td><td>0.5</td><td class="wrap">ネットワークに入力する前に、画像をこの倍率でスケーリングします。小さいほど高速ですが、細かいディテールが失われます。</td></tr>
+<tr><td>Train split</td><td><code>detection_parameters.train_split</code></td><td>0.95</td><td class="wrap">ラベル付き画像のうち学習に使う割合。残りは検証に使います。</td></tr>
+</table></div>
+<p><code>n_epochs</code> と <code>lr</code> は新しい <code>object_config.json</code> には含まれていません。変更するには <code>detection_parameters</code> に追加します（Settings タブまたはテキストエディタ）。チェックポイントは <code>models\keypoint_group_model_NNNN.pth</code> に書き込まれます。</p>
+
+<!-- ============================================================ -->
+<h2 id="validation">🔍 Validation（検証）</h2>
+<p>学習済みモデルを実行し、検出した姿勢を表示します。すべての結果をロボットへ送信することもできます。</p>
+<figure><img src="img/validation-shape.png" alt="Validation タブ：6個のレンガに姿勢軸と面の輪郭線の両方が描画されている"><figcaption>Show Axis と Show Shape を有効にした Detector ON の状態。</figcaption></figure>
+
+<h3 id="val-config">Configuration（設定）</h3>
+<div class="table-wrap"><table>
+<tr><th>コントロール</th><th>値</th><th>機能</th></tr>
+<tr><td>Source</td><td class="wrap"><code>Camera Image Directory Video File Video Stream</code></td><td class="wrap">画像の取得元。下の表を参照してください。</td></tr>
+<tr><td>Objects</td><td class="wrap">objects ディレクトリ内の物体</td><td class="wrap">検出する物体（とそのモデル）。選択すると読み込まれます。</td></tr>
+<tr><td id="val-output">Output</td><td class="wrap"><code>Screen MP4 File TCP/IP Stream ROS Topic MQTT</code></td><td class="wrap"><code>Screen</code>：表示のみ。<code>TCP/IP Stream</code>：さらに全フレームの姿勢を計算してロボットサーバーへ送信し、必要に応じてサーバーを起動します（<a href="#communication">Communication</a> を参照）。MP4 File、ROS Topic、MQTT は未実装で、Screen と同じ動作になります。</td></tr>
+</table></div>
+<div class="table-wrap"><table>
+<tr><th>Source</th><th>🟢 Detect… を押した後の動作</th></tr>
+<tr><td>Camera</td><td class="wrap">物体のカメラに接続し（または Camera Setup の接続を再利用し）、<b>🔴 Stop Detection</b> を押すまでライブ画像で検出します。</td></tr>
+<tr><td>Image</td><td class="wrap">画像ファイルを1つ指定し、1回検出して結果を表示します。</td></tr>
+<tr><td>Directory</td><td class="wrap">フォルダを指定し、その中のすべての画像（<code>.png .jpg .jpeg .bmp</code>）を名前順に処理します。<b>Stop を押すまで繰り返します</b>。読み込めるファイルが1つもない場合は自動的に停止します。</td></tr>
+<tr><td>Video File</td><td class="wrap"><code>.mp4</code> / <code>.avi</code> を指定し、そのフレームレートで再生しながら、最後まで、または Stop を押すまで全フレームを検出します。</td></tr>
+<tr><td>Video Stream</td><td class="wrap">未実装です。</td></tr>
+</table></div>
+
+<h3 id="val-display">Display Info（表示情報）</h3>
+<div class="table-wrap"><table>
+<tr><th>コントロール</th><th>機能</th></tr>
+<tr><td><b>💡 Detector: ON/OFF</b></td><td class="wrap">画面上の検出のメインスイッチ。オフにすると元の画像がそのまま表示されます。（TCP/IP 出力では引き続き検出します。）</td></tr>
+<tr><td><b>📐 Show Axis</b></td><td class="wrap">検出したインスタンスごとの姿勢の軸：X 赤、Y 緑、Z 青。物体の原点に表示されます。</td></tr>
+<tr><td><b>🔷 Show Shape</b></td><td class="wrap">検出した姿勢で投影した物体の面の輪郭線（<code>point_faces</code>）。</td></tr>
+<tr><td><b>🌡️ Show Heatmap</b></td><td class="wrap">ネットワークの生の出力：モデルが各キーポイントの位置と判断している場所。検出が弱い場合の診断用です。配布版アプリでは非表示です。</td></tr>
+<tr><td><b>🔗 Show Joints</b></td><td class="wrap">検出したキーポイントと、それらがどのようにインスタンスへグループ化されたか。配布版アプリでは非表示です。</td></tr>
+<tr><td><b>+ Cross: ON/OFF</b></td><td class="wrap">画像中心の十字線。カメラの位置合わせに使います。</td></tr>
+<tr><td>Coordinates</td><td class="wrap"><code>Camera</code> · <code>Object</code> · <code>Robot</code>。表示する姿勢の座標系。まだ適用されていません：姿勢は常にカメラ座標系です。</td></tr>
+<tr><td>Text Size</td><td class="wrap"><code>10</code> · <code>20</code> · <code>50</code>。<a href="#known-limitations">既知の制限</a>を参照：このフィールドは現在、カメラの露光を変更します。</td></tr>
+</table></div>
+<div class="callout"><b>結果の見方</b>検出した各インスタンスに、それぞれの軸や輪郭線が表示されます。検出したキーポイントが4つ未満のインスタンスには姿勢が出力されません。何も描画されない場合：Detector が ON であること、正しい物体が選択されていること、物体が見えていて画像の端で切れていないことを確認してください。</div>
+
+<h3 id="val-tcpip">結果をロボットへ送信する</h3>
+<figure><img src="img/validation-tcpip.png" alt="Output を TCP/IP Stream に設定した Validation タブ"></figure>
+<p><b>Output = TCP/IP Stream</b> に設定し、検出を開始します。フレームごとにモデルが<b>1回</b>実行され、同じ結果が画面に描画されるとともにロボットサーバーに保存されます。ロボットが要求するたびに（<code>get results</code>）、最新の結果を受け取ります。検出を停止したり出力を元に戻したりしても、サーバーは動作し続けます。停止は <a href="#communication">Communication</a> タブから行います。</p>
+
+<!-- ============================================================ -->
+<h2 id="robot-setup">📐 Robot Setup（ロボット設定）</h2>
+<p>ハンドアイキャリブレーション：既知のロボット姿勢で撮影したチェスボード画像から、ロボットのフランジ上でのカメラの位置を求めます。</p>
+<figure><img src="img/robot-setup.png" alt="Robot Setup タブ：チェスボード画像と、その画像のロボット姿勢"></figure>
+<div class="table-wrap"><table>
+<tr><th>コントロール</th><th>機能</th></tr>
+<tr><td><b>🟢 Connect Camera</b></td><td class="wrap">カメラのライブ表示。<b>Save Image</b> が有効になります。</td></tr>
+<tr><td><b>Save Image</b></td><td class="wrap">現在のフレームを <code>capture_N.jpg</code> として（pose6d を起動したフォルダに）保存し、リストに追加します。</td></tr>
+<tr><td>Calibration Method</td><td class="wrap"><code>Intrinsic</code> · <code>Extrinsic</code> · <code>Hand-Eye</code>。現在は使用されていません：<b>Calibrate System</b> は常にハンドアイキャリブレーションを実行します。</td></tr>
+<tr><td>Robot Model</td><td class="wrap">ロボット姿勢の3つの回転値の読み取り方。<code>UR-Euler</code>：オイラー角、R = Rz·Ry·Rx（いずれかの値が 2π を超える場合は度、それ以外はラジアン）。その他すべて（<code>UR-RVEC</code>、KUKA、DENSO、ABB、TM、NEURA、DOBOT）：ラジアン単位の回転ベクトル。</td></tr>
+<tr><td>Image Files</td><td class="wrap"><code>data\robot_calibration\</code> 内の画像。選択すると画像が表示され、データセットファイルから <b>Robot Pose</b> が入力されます。</td></tr>
+<tr><td>Robot Pose tX tY tZ / rX rY rZ</td><td class="wrap">選択した画像を撮影したときのロボットフランジの姿勢（並進は mm、回転は Robot Model に従う）。表示のみ。</td></tr>
+<tr><td><b>✨ Calibrate System</b></td><td class="wrap">データセット全体でキャリブレーションを実行します（OpenCV <code>calibrateHandEye</code>、Tsai 法）。</td></tr>
+</table></div>
+
+<h3 id="handeye-dataset">キャリブレーションデータセット</h3>
+<p>画像と <code>camera_robot_calibration.json</code> は <code>data\robot_calibration\</code> に置く必要があります：</p>
+<pre><code>{
+  "chessBoardSize": [9, 6],          // inner corners (columns, rows)
+  "chessBoardSquareSize": 10.0,      // mm
+  "viewInfo": [
+    { "imageName": "calib_robot_0001.jpg",
+      "robotPose": [142.72, 356.93, -74.27, 0.5825, 3.0991, 0.0186] },   // x y z (mm), r1 r2 r3
+    ...
+  ]
+}</code></pre>
+<p>チェスボードが検出された画像が少なくとも3枚必要です。互いに大きく回転させた10〜15視点で安定した結果が得られます。</p>
+<div class="callout warn"><b>結果はどこに？</b>キャリブレーション結果（使用サンプル数、カメラのRMS誤差、カメラ行列、歪み係数、カメラ→グリッパーの回転 <code>R_cam2gripper</code> / 並進 <code>t_cam2gripper</code>）は、現在コンソールウィンドウに出力されるだけです。タブには表示されず、保存もされません。</div>
+
+<!-- ============================================================ -->
+<h2 id="communication">📡 Communication（通信）</h2>
+<p>ロボットが接続する姿勢サーバーと、ロボットのように振る舞うテストクライアントを実行します。両方のモニターに、サーバーが送受信するすべてのパケットが表示されます。</p>
+<figure><img src="img/communication.png" alt="Communication タブ：サーバー稼働中、クライアント接続済み、検出結果を表示する要求・応答モニター"></figure>
+
+<h3 id="comm-server">Robot Server（ロボットサーバー）</h3>
+<div class="table-wrap"><table>
+<tr><th>コントロール</th><th>既定値</th><th>機能</th></tr>
+<tr><td>Protocol</td><td><code>TCP/IP</code></td><td class="wrap">TCP/IP のみ利用できます。</td></tr>
+<tr><td>Server IP Address</td><td><code>127.0.0.1</code></td><td class="wrap">サーバーが待ち受けるアドレス。ロボットが別のマシンの場合は、PCのネットワークアドレス（すべてで待ち受ける場合は <code>0.0.0.0</code>）を使用します。</td></tr>
+<tr><td>Server Port</td><td><code>5005</code></td><td class="wrap">TCPポート、1〜65535。</td></tr>
+<tr><td><b>▶ Server Start / ⏹ Server Stop</b></td><td></td><td class="wrap">サーバーを起動または停止します。サーバーは Validation で Output = TCP/IP Stream にしたときに起動されている場合もあります。ボタンは実際の状態を反映します。</td></tr>
+<tr><td>ステータス行</td><td></td><td class="wrap">待ち受けアドレス、応答したリクエスト数、最新のフレーム番号、検出した物体の数。</td></tr>
+</table></div>
+<div class="callout"><b>サーバーが結果を持つのは検出の実行中だけです</b>結果は、Validation タブが <b>Output = TCP/IP Stream</b> で検出している間に送信されます。それ以外の場合、クライアントには最後の結果、または <code>"success": false, "message": "No results yet"</code> が返されます。</div>
+
+<h3 id="comm-client">Client（クライアント）</h3>
+<div class="table-wrap"><table>
+<tr><th>コントロール</th><th>機能</th></tr>
+<tr><td>Server IP Address / Port</td><td class="wrap">接続先のサーバー：このアプリのサーバー、または他の pose6d サーバー。</td></tr>
+<tr><td><b>▶ Client Start / ⏹ Client Stop</b></td><td class="wrap">接続（タイムアウト3秒）または切断します。</td></tr>
+<tr><td>Command</td><td class="wrap"><code>get results</code> または <code>ping</code>。</td></tr>
+<tr><td><b>📤 Send Command</b></td><td class="wrap">コマンドを1回送信します。</td></tr>
+<tr><td>Repeat every [ms]</td><td class="wrap">この周期（最小50 ms）でコマンドを繰り返し送信します。モデルがGUIスレッドで実行されている間、実際のレートは検出フレーム1つにつき最大1リクエストです。</td></tr>
+<tr><td><b>Clear Monitors</b></td><td class="wrap">両方のモニターを空にします（それぞれ最大3000行を保持）。</td></tr>
+</table></div>
+
+<h3 id="protocol">プロトコルリファレンス</h3>
+<p>各メッセージは<b>4バイトのビッグエンディアン長</b>と、それに続くその長さ分の<b>UTF-8 JSON</b>で構成されます。クライアントが要求を送り、サーバーが同じ接続上で応答します。これを何度でも繰り返せます。</p>
+<div class="table-wrap"><table>
+<tr><th>要求</th><th>応答 <code>result</code></th></tr>
+<tr><td><code>{"command": "get results", "params": {}}</code></td><td class="wrap">最新の検出結果（下記参照）</td></tr>
+<tr><td><code>{"command": "ping", "params": {}}</code></td><td class="wrap"><code>{"success": true, "message": "pong"}</code></td></tr>
+<tr><td>上記以外</td><td class="wrap"><code>{"success": false, "message": "Unknown command: …"}</code></td></tr>
+</table></div>
+<pre><code>{ "status": "ok", "command": "get results",
+  "result": {
+    "success": true,
+    "frame_id": 128,                    // increases by 1 per processed frame
+    "timestamp": 1793190045.698,        // seconds since 1970 when the frame was processed
+    "objects": {
+      "1": { "success": true,
+             "rvec": [2.2796, -0.6202, -0.0567],   // rotation vector, radians
+             "tvec": [-206.12, 118.24, 1553.01],   // translation, mm, camera frame
+             "quality": 0.9798 },
+      "2": { "success": false, "rvec": null, "tvec": null, "quality": 0.0 }
+    } } }</code></pre>
+<div class="table-wrap"><table>
+<tr><th>フィールド</th><th>意味</th></tr>
+<tr><td><code>status</code></td><td class="wrap"><code>ok</code>、またはサーバーが要求を処理できなかった場合は <code>message</code> 付きの <code>error</code></td></tr>
+<tr><td><code>frame_id</code></td><td class="wrap">2つの応答で同じ番号の場合、その間に新しいフレームは処理されていません</td></tr>
+<tr><td><code>objects</code></td><td class="wrap">検出したインスタンスごとに1エントリ。キーはインスタンス番号</td></tr>
+<tr><td><code>success</code> (object)</td><td class="wrap">見つかったキーポイントが少なすぎて姿勢を計算できなかった場合は <code>false</code>。そのエントリは無視してください</td></tr>
+<tr><td><code>rvec</code> / <code>tvec</code></td><td class="wrap">カメラ座標系での物体の姿勢（<a href="#concepts">概念</a>を参照）。ロボット座標に変換するにはハンドアイの結果を使用します。</td></tr>
+<tr><td><code>quality</code></td><td class="wrap">0〜1の適合スコア。ロボットプログラム側で低い値（たとえば0.9未満）を除外してください</td></tr>
+</table></div>
+<p>Python による最小限のロボット側クライアント：</p>
+<pre><code>import json, socket, struct
+
+def request(sock, command):
+    payload = json.dumps({"command": command, "params": {}}).encode()
+    sock.sendall(struct.pack(">I", len(payload)) + payload)
+    size = struct.unpack(">I", sock.recv(4, socket.MSG_WAITALL))[0]
+    return json.loads(sock.recv(size, socket.MSG_WAITALL))
+
+with socket.create_connection(("127.0.0.1", 5005)) as s:
+    result = request(s, "get results")["result"]
+    for obj_id, obj in result["objects"].items():
+        if obj["success"] and obj["quality"] > 0.9:
+            print(obj_id, obj["tvec"], obj["rvec"])</code></pre>
+
+<!-- ============================================================ -->
+<h2 id="settings">⚙️ Settings（設定）</h2>
+<p>アクティブな物体の <code>object_config.json</code> を編集するフォームです。上部に物体のパスが表示され、物体を切り替えるとフォームが再読み込みされます。</p>
+<figure><img src="img/settings.png" alt="Settings タブ：Application と Object Parameters のセクションがフォームのフィールドとして表示されている"></figure>
+<div class="table-wrap"><table>
+<tr><th>フィールドの種類</th><th>編集方法</th></tr>
+<tr><td>数値／テキスト</td><td class="wrap">直接入力します。true/false の値はチェックボックスです。</td></tr>
+<tr><td>短いリストまたは行列</td><td class="wrap">値ごとに1つの入力欄（例：<code>pose</code>、<code>point_coord</code>、<code>intrinsic_matrix</code>）。</td></tr>
+<tr><td>名前のリスト</td><td class="wrap">カンマ区切り。例：<code>t1, t2, t3</code>。</td></tr>
+<tr><td>入れ子のリスト</td><td class="wrap">JSON をそのまま入力。例：<code>[["t1","t2","t3","t4"],["b1","b2","b3","b4"]]</code>。マウスを重ねるとヒントが表示されます。</td></tr>
+</table></div>
+<p><b>Save Configuration</b> は先に値をチェックし、すべてのチェックに合格した場合のみ保存します：</p>
+<ul>
+<li><code>point_names</code> と <code>point_coord</code> のエントリ数が同じで、すべての座標が <code>[x, y, z]</code> であること；</li>
+<li><code>point_faces</code> 内のすべての名前が <code>point_names</code> に存在すること；</li>
+<li>すべての <code>resolution</code> が <code>[width, height]</code> であること；</li>
+<li><code>intrinsic_matrix</code> が 3×3 であること。</li>
+</ul>
+
+<h3 id="config-reference">object_config.json リファレンス</h3>
+<h4>object_parameters</h4>
+<div class="table-wrap"><table>
+<tr><th>キー</th><th>例</th><th>意味</th></tr>
+<tr><td><code>name</code></td><td><code>bricks-15</code></td><td class="wrap">物体名（フォルダ名）</td></tr>
+<tr><td><code>type</code></td><td><code>pose</code></td><td class="wrap">物体モデルの種類。<a href="#wf-object">Object Type</a> を参照</td></tr>
+<tr><td><code>point_names</code></td><td><code>t1 … tc</code></td><td class="wrap">キーポイント名。ネットワークが学習する順序</td></tr>
+<tr><td><code>point_coord</code></td><td><code>[[0,0,40], [0,70,40], …]</code></td><td class="wrap">各キーポイントの3D位置（mm）。<code>point_names</code> と同じ順序。物体座標系を定義します：姿勢の軸は (0, 0, 0) に描画されます。</td></tr>
+<tr><td><code>point_faces</code></td><td><code>[["t1","t2","t3","t4"], …]</code></td><td class="wrap">Show Shape が描画する閉じた輪郭線</td></tr>
+<tr><td><code>resolution</code></td><td><code>[1920, 1080]</code></td><td class="wrap">学習画像の画像サイズ</td></tr>
+<tr><td><code>id</code>, <code>pose</code>, <code>image_path</code></td><td></td><td class="wrap">管理用の情報。検出には不要です</td></tr>
+</table></div>
+<h4>camera_parameters</h4>
+<div class="table-wrap"><table>
+<tr><th>キー</th><th>例</th><th>意味</th></tr>
+<tr><td><code>camera_type</code></td><td><code>WEBCAM0</code></td><td class="wrap">カメラドライバー。<a href="#cam-settings">Camera Type</a> を参照</td></tr>
+<tr><td><code>cameraid</code></td><td><code>0</code></td><td class="wrap">ウェブカメラのデバイス番号。その番号で失敗した場合は、最初に動作するカメラ（0〜3）が使われます。</td></tr>
+<tr><td><code>resolution</code></td><td><code>[640, 480]</code></td><td class="wrap">カメラに要求する撮影サイズ</td></tr>
+<tr><td><code>mode</code></td><td><code>rgb</code></td><td class="wrap">表示するストリーム：<code>rgb</code>、<code>irl</code>/<code>irr</code>（左／右IR）、<code>dep</code>（深度）、<code>rgd</code>、<code>lrd</code>、<code>rgbd</code></td></tr>
+<tr><td><code>intrinsic_matrix</code></td><td><code>[[2700,0,960],[0,2700,540],[0,0,1]]</code></td><td class="wrap">焦点距離と画像中心（ピクセル）。カメラキャリブレーションで置き換えられます。</td></tr>
+<tr><td><code>intrinsic_distortion</code></td><td><code>[[0,0,0,0,0]]</code></td><td class="wrap">レンズ歪み k1 k2 p1 p2 k3</td></tr>
+<tr><td><code>exposure</code>, <code>gain</code>, <code>focus</code>, <code>format</code>, <code>crop_box</code>, <code>rotation_type</code></td><td></td><td class="wrap">保存されたカメラ設定。露光は Camera Setup から設定します</td></tr>
+</table></div>
+<h4>detection_parameters</h4>
+<div class="table-wrap"><table>
+<tr><th>キー</th><th>既定値</th><th>意味</th></tr>
+<tr><td><code>image_scale</code></td><td><code>0.5</code></td><td class="wrap">ネットワークに入力する前に画像へ適用するスケール。学習と検出の両方に使われます</td></tr>
+<tr><td><code>train_split</code></td><td><code>0.95</code></td><td class="wrap">ラベル付き画像のうち学習に使う割合</td></tr>
+<tr><td><code>n_epochs</code></td><td><code>100</code></td><td class="wrap">学習エポック数（変更するにはキーを追加します）</td></tr>
+<tr><td><code>lr</code></td><td><code>0.0001</code></td><td class="wrap">学習率（変更するにはキーを追加します）</td></tr>
+<tr><td><code>net_name</code>, <code>net_path</code>, <code>gain</code>, <code>augment_type</code>, <code>resolution</code></td><td></td><td class="wrap">互換性のために残されています。キーポイントモデルでは使用されません</td></tr>
+</table></div>
+<p><code>application</code> と <code>measurement_parameters</code> は互換性のために残されており、検出には影響しません。カメラキャリブレーションにより、トップレベルに <code>camera_matrix</code> と <code>camera_distortion</code> も追加されます。</p>
+
+<!-- ============================================================ -->
+<h2 id="results">📊 Results &amp; Logs（結果とログ）</h2>
+<figure><img src="img/results.png" alt="Results and Logs タブ：空の結果一覧"></figure>
+<p>キャリブレーションや実行結果用のプレースホルダーのリストです。現在は <i>System initialized…</i> とだけ表示されます。アプリケーションログは、ソースから実行している場合はコンソールウィンドウに、配布版アプリでは <code>logs\pose6d.log</code> に出力されます（<a href="#source-vs-deployed">ソースと配布版</a>を参照）。</p>
+
+<!-- ============================================================ -->
+<h2 id="license">🔑 License（ライセンス）</h2>
+<figure><img src="img/license.png" alt="License タブ：マシンID、ライセンスの状態、Activate / Renew License ボタン"></figure>
+<p>pose6d はマシンに紐づいたオフラインライセンスを使用します。ネットワーク接続は不要です。</p>
+<div class="table-wrap"><table>
+<tr><th>項目</th><th>意味</th></tr>
+<tr><td>Machine id</td><td class="wrap">このPCを識別します。ライセンスは発行対象のマシンでのみ有効です。</td></tr>
+<tr><td>Status</td><td class="wrap"><i>Licensed - expires: &lt;date or never&gt;</i>、または無効な理由：未認証、形式／署名が不正、マシンが異なる、期限切れ、時計の巻き戻しを検出</td></tr>
+<tr><td>Features</td><td class="wrap">ライセンスされた機能のビットマスク（下記参照）</td></tr>
+<tr><td><b>Activate / Renew License…</b></td><td class="wrap">認証ダイアログを開きます</td></tr>
+</table></div>
+<figure class="small"><img src="img/dialog-license.png" alt="ライセンス認証ダイアログ：要求コードと有効化コードのフィールド"></figure>
+<ol class="steps">
+<li><b>1. Your request code</b> の下で <b>Copy to Clipboard</b> または <b>Save Request File (.req)…</b> をクリックし、販売元へ送ります。</li>
+<li>受け取った有効化コードを <b>2.</b> の下に貼り付けるか、<b>Load Enable File (.lic)…</b> をクリックします。</li>
+<li><b>Activate</b> をクリックします。ライセンスは pose6d を起動したフォルダに <code>pose6d_license.lic</code> として保存されます（exe の場合は <code>pose6d.exe</code> と同じ場所も検索されます）。</li>
+</ol>
+<div class="table-wrap"><table>
+<tr><th>機能ビット</th><th>機能</th></tr>
+<tr><td><code>0x0001</code></td><td>検出結果の表示</td></tr>
+<tr><td><code>0x0002</code></td><td>学習</td></tr>
+<tr><td><code>0x0004</code></td><td class="wrap">ロボット通信。この機能がない場合、通信は1時間の猶予期間だけ動作し、その後 Communication タブが無効になります。</td></tr>
+<tr><td><code>0x0008</code></td><td>ラベリング</td></tr>
+</table></div>
+<div class="callout warn"><b>PCの時計を戻さないでください</b>ライセンスは時計が巻き戻されたことを検出し、そのセッションではライセンスを受け付けなくなります。</div>
+<p>販売元は <code>vendor_tools/issue_license.py</code> を使ってオフラインでライセンスを発行します（<code>docs/getting-started/licensing.md</code> を参照）。</p>
+
+<!-- ============================================================ -->
+<h2 id="examples">実践例</h2>
+
+<h3 id="ex-new-object">1 · 新しい物体をゼロから教示する</h3>
+<ol class="steps">
+<li><b>Workflow → Create New…</b>：物体に名前を付けます（例：<code>bracket-01</code>）。</li>
+<li><b>Settings</b>：仮の立方体を実際のキーポイントに置き換えます：<code>point_names</code>、<code>point_coord</code>（mm、原点として選んだコーナーから測定）、<code>point_faces</code>。<b>Save Configuration</b> を押します。</li>
+<li><b>Camera Setup</b>：カメラを接続し、チェスボード画像15〜25枚でキャリブレーションします。</li>
+<li><b>Camera Setup</b>：<b>Save Image</b> で、1つ以上の部品を変化をつけた15〜20視点で撮影します。</li>
+<li><b>Object Teaching</b>：見えているすべての部品にラベルを付け（部品ごとに1つの Object Id）、画像ごとに <b>Save Points</b> を押し、<b>Show Axis</b> で確認します。</li>
+<li><b>Object Teaching → Train Model</b>。完了したら、<b>Validation</b> で Source = Directory にして同じ画像でテストし、次に Source = Camera でテストします。</li>
+<li>検出が弱い場面については、その状況の画像をさらに撮影してラベルを付け、もう一度 <b>Train Model</b> をクリックします（再学習は最後のチェックポイントから続行します）。</li>
+</ol>
+
+<h3 id="ex-folder">2 · フォルダで検出の連続動作テストを行う</h3>
+<p>Validation → Source = <code>Directory</code>、Detector ON、Show Axis ON → <b>Detect…</b> → フォルダを選択。Stop を押すまで画像が繰り返されます。カメラなしで多数のサイクルにわたり、不安定な検出や検出漏れがないかを確認するのに使います。</p>
+
+<h3 id="ex-robot">3 · 姿勢をロボットへストリーミングする</h3>
+<ol class="steps">
+<li><b>Validation</b>：Source = Camera、Output = <code>TCP/IP Stream</code>、<b>Detect…</b>。サーバーが <code>127.0.0.1:5005</code> で起動します。</li>
+<li>別のマシン上のロボットの場合：検出を停止し、<b>Communication</b> でサーバーアドレス（PCのネットワークIP）を設定して <b>Server Start</b> を押し、検出を再開します。</li>
+<li>内蔵クライアントで確認します：<b>Communication → Client Start</b>、Command = <code>get results</code>、<b>Repeat every 1000 ms</b>。結果は下側のモニターに表示されます。</li>
+<li>ロボットがピッキング可能になるたびに <code>get results</code> を送信し（<a href="#protocol">プロトコル</a>を参照）、<code>success: false</code> または <code>quality</code> が低い物体をスキップするようにロボットをプログラムします。</li>
+</ol>
+
+<h3 id="ex-handeye">4 · ハンドアイキャリブレーション</h3>
+<ol class="steps">
+<li>チェスボードをセル内に固定します。ロボット（フランジにカメラを搭載）を、ボードを異なる角度から見る10〜15の姿勢へ動かします。</li>
+<li>各姿勢で画像を <code>data\robot_calibration\</code> に保存し、そのファイル名とロボット姿勢を <code>camera_robot_calibration.json</code> に書き込みます。</li>
+<li><b>Robot Setup</b>：コントローラの回転の出力形式に合う <b>Robot Model</b> を選び、いくつかの画像を確認して（姿勢フィールドに読み取った値が表示されます）、<b>Calibrate System</b> を押します。</li>
+<li>コンソールで結果を確認します。カメラのRMS誤差が1 px未満であれば、良好な画像です。</li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="troubleshooting">トラブルシューティング</h2>
+<div class="table-wrap"><table>
+<tr><th>症状</th><th>考えられる原因 → 対処</th></tr>
+<tr><td class="wrap">カメラは接続されるが画像が黒いまま／"Failed to acquire an image"</td><td class="wrap">一部のWindowsカメラドライバーは、カメラを開いても既定のバックエンドではフレームを返しません。pose6d はこれを検査し、自動的に DirectShow で再試行します。それでも失敗する場合は、カメラを使用している他のプログラムを閉じ、別の <code>cameraid</code> を試してください。</td></tr>
+<tr><td class="wrap">何も検出されない</td><td class="wrap">Detector が OFF。誤った物体を選択している。物体の一部が画像の外にある。学習画像が少なすぎる、または条件が違いすぎる。Show Heatmap（ソースモード）をオンにして、モデルがそもそもキーポイントを見つけているか確認してください。</td></tr>
+<tr><td class="wrap">一部のインスタンスに軸が表示されない</td><td class="wrap">そのインスタンスで見つかったキーポイントが4つ未満です（ログ：<i>Object N has K keypoints (need &gt;= 4)</i>）。似た視点や遮蔽のある学習画像を追加してください。</td></tr>
+<tr><td class="wrap">軸は描画されるが位置がずれている</td><td class="wrap">カメラが未キャリブレーション、または別の解像度でキャリブレーションされている。<code>point_coord</code> が誤っている。再キャリブレーションし、Object Teaching の Show Shape で確認してください。</td></tr>
+<tr><td class="wrap">Object Teaching で Show Axis が何も描画しない</td><td class="wrap">ラベル付き点が4つ未満、または再投影誤差が5 pxを超えています：点に誤った名前でラベルが付いているか、3D座標が誤っています。</td></tr>
+<tr><td class="wrap">サーバーが起動しない（<i>port in use?</i>）</td><td class="wrap">別のプログラム、または2つ目の pose6d がそのポートを使用しています。別のポートを選ぶか、もう一方のプログラムを閉じてください。</td></tr>
+<tr><td class="wrap">クライアントが毎回同じ <code>frame_id</code> を受け取る</td><td class="wrap">検出が実行されていないか、Output が TCP/IP Stream になっていません。</td></tr>
+<tr><td class="wrap">Communication タブがグレー表示になっている</td><td class="wrap">ロボット通信機能を含むライセンスがなく、1時間の猶予期間が終了しています。機能 <code>0x0004</code> を含むライセンスを認証してください。</td></tr>
+<tr><td class="wrap">Settings：<i>Validation Error</i></td><td class="wrap">メッセージに不合格となったルールが表示されます（<a href="#settings">Settings</a> を参照）。最も多いのは <code>point_names</code> と <code>point_coord</code> の数が異なる場合です。</td></tr>
+<tr><td class="wrap">学習が非常に遅い</td><td class="wrap">CUDA 版の PyTorch がないと、学習はCPUで実行されます。CUDA 版をインストールするか、<code>image_scale</code> を下げてください。</td></tr>
+</table></div>
+
+<!-- ============================================================ -->
+<h2 id="appendix-files">付録A · pose6d が書き出すファイル</h2>
+<div class="table-wrap"><table>
+<tr><th>ファイル</th><th>書き出し元</th><th>内容</th></tr>
+<tr><td><code>&lt;object&gt;\object_config.json</code></td><td class="wrap">Create New、Settings、Object Type、カメラキャリブレーション、点の編集</td><td class="wrap">物体の定義と設定</td></tr>
+<tr><td><code>&lt;object&gt;\images\&lt;format&gt;_&lt;time&gt;.png</code></td><td>Camera Setup → Save Image</td><td class="wrap">撮影した画像</td></tr>
+<tr><td><code>&lt;object&gt;\images\&lt;image&gt;.json</code></td><td>Object Teaching → Save Points</td><td class="wrap"><code>{"points": [{"label", "object_id", "image_x", "image_y"}, …]}</code></td></tr>
+<tr><td><code>&lt;object&gt;\models\keypoint_group_model_NNNN.pth</code></td><td>学習</td><td class="wrap">エポック NNNN 終了時のモデルチェックポイント</td></tr>
+<tr><td><code>&lt;object&gt;\cameras\calibration.json</code></td><td>Camera Setup → Calibrate</td><td class="wrap"><code>camera_matrix</code>, <code>dist_coeffs</code></td></tr>
+<tr><td><code>pose6d_config.json</code></td><td>ほとんどのタブ</td><td class="wrap">セッション：最後の物体、カメラ／ロボット／通信の既定値</td></tr>
+<tr><td><code>pose6d_license.lic</code></td><td>ライセンス認証</td><td class="wrap">有効化コード</td></tr>
+<tr><td><code>logs\pose6d.log</code></td><td>配布版アプリ</td><td class="wrap">アプリケーションログ（5 MBでローテーション）</td></tr>
+</table></div>
+
+<h2 id="known-limitations">付録B · 既知の制限</h2>
+<p>現行バージョン（v01.06）で、コントロールの表示から想定される動作と異なる点：</p>
+<div class="table-wrap"><table>
+<tr><th>場所</th><th>制限</th></tr>
+<tr><td>Validation → Text Size</td><td class="wrap">変更すると、文字サイズではなく<b>カメラの露光</b>が入力した値に設定されます。</td></tr>
+<tr><td>Validation → Coordinates</td><td class="wrap">効果なし。姿勢は常にカメラ座標系です。</td></tr>
+<tr><td>Validation → Output</td><td class="wrap">MP4 File、ROS Topic、MQTT は未実装です。Source の Video Stream も未実装です。</td></tr>
+<tr><td>Robot Setup</td><td class="wrap">Calibration Method は無視されます。ハンドアイの結果はコンソールに出力されるだけで保存されません。</td></tr>
+<tr><td>Workflow → Select Multiple</td><td class="wrap">Create New Object ダイアログが開きます。</td></tr>
+<tr><td>Workflow → Camera Type</td><td class="wrap">セッションの既定値を設定します。実際に使用されるカメラは物体側（Camera Setup）の設定です。</td></tr>
+<tr><td>Workflow → Test Connection</td><td class="wrap">MODBUS はテストされず、常に失敗と表示されます。</td></tr>
+<tr><td>Camera Setup → Load Init File</td><td class="wrap">ファイルダイアログが開くだけです。</td></tr>
+<tr><td>Object Teaching</td><td class="wrap">このタブからキーポイントを追加・削除することはできません。Settings で <code>point_names</code> / <code>point_coord</code> を編集してください。</td></tr>
+<tr><td>Results &amp; Logs</td><td class="wrap">プレースホルダー。タブのタイトルは "Results _Logs" と表示されます。</td></tr>
+</table></div>
+
+<p class="meta" style="margin-top:40px">スクリーンショットは、同梱のサンプル物体 <code>data/objects/bricks-15</code> を使い、<code>python docs/html/tools/capture_screenshots.py</code> で実際のアプリケーションから取得しています。</p>
+</div>
+</main>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="拡大したスクリーンショット"><img alt=""></div>
+
+<script>
+(function () {
+  var content = document.getElementById('content');
+  var toc = document.getElementById('toc');
+  var headings = Array.prototype.slice.call(content.querySelectorAll('h2[id], h3[id]'));
+
+  // build the contents tree and the heading anchors
+  var current = null;
+  headings.forEach(function (h) {
+    var a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = h.textContent;
+    var li = document.createElement('li');
+    li.appendChild(a);
+    li.dataset.target = h.id;
+    if (h.tagName === 'H2') {
+      toc.appendChild(li);
+      current = document.createElement('ul');
+      li.appendChild(current);
+    } else if (current) {
+      current.appendChild(li);
+    }
+    var anchor = document.createElement('a');
+    anchor.href = '#' + h.id; anchor.className = 'anchor'; anchor.textContent = '#';
+    anchor.setAttribute('aria-label', 'このセクションへのリンク');
+    h.appendChild(anchor);
+  });
+  var links = Array.prototype.slice.call(toc.querySelectorAll('a'));
+
+  // highlight the section in view
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  function onScroll() {
+    var y = window.scrollY + 80, active = headings[0];
+    headings.forEach(function (h) { if (h.offsetTop <= y) active = h; });
+    links.forEach(function (a) { a.classList.remove('active'); });
+    if (active && byId[active.id]) byId[active.id].classList.add('active');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // section text for search: everything from a heading to the next heading
+  var sectionText = {};
+  headings.forEach(function (h, i) {
+    var text = h.textContent, n = h.nextElementSibling;
+    while (n && !(n.matches && n.matches('h2[id], h3[id]'))) { text += ' ' + n.textContent; n = n.nextElementSibling; }
+    sectionText[h.id] = text.toLowerCase();
+  });
+  var search = document.getElementById('search'), info = document.getElementById('search-info');
+  search.addEventListener('input', function () {
+    var q = search.value.trim().toLowerCase(), hits = 0;
+    toc.querySelectorAll('li').forEach(function (li) {
+      var own = sectionText[li.dataset.target] || '';
+      var child = Array.prototype.some.call(li.querySelectorAll('li'), function (c) {
+        return (sectionText[c.dataset.target] || '').indexOf(q) >= 0;
+      });
+      var match = !q || own.indexOf(q) >= 0 || child;
+      li.classList.toggle('hidden', !match);
+      if (q && own.indexOf(q) >= 0) hits++;
+    });
+    info.textContent = q ? (hits ? hits + ' 件のセクションが一致' : '一致なし') : '';
+  });
+  search.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      var first = toc.querySelector('li:not(.hidden) > a');
+      if (first) { location.hash = first.getAttribute('href'); }
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== search) { e.preventDefault(); search.focus(); }
+    if (e.key === 'Escape') { lightbox.classList.remove('open'); }
+  });
+
+  // theme: remembered per browser when possible
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('pose6d-docs-theme'); if (saved) root.dataset.theme = saved; } catch (e) {}
+  document.getElementById('theme-btn').addEventListener('click', function () {
+    var dark = root.dataset.theme ? root.dataset.theme === 'dark'
+                                  : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('pose6d-docs-theme', root.dataset.theme); } catch (e) {}
+  });
+
+  // enlarge screenshots
+  var lightbox = document.getElementById('lightbox'), lbImg = lightbox.querySelector('img');
+  content.querySelectorAll('figure img').forEach(function (img) {
+    img.addEventListener('click', function () { lbImg.src = img.src; lbImg.alt = img.alt; lightbox.classList.add('open'); });
+  });
+  lightbox.addEventListener('click', function () { lightbox.classList.remove('open'); });
+
+  // mobile contents drawer
+  var sidebar = document.getElementById('sidebar');
+  document.getElementById('menu-btn').addEventListener('click', function () { sidebar.classList.toggle('open'); });
+  toc.addEventListener('click', function (e) { if (e.target.tagName === 'A') sidebar.classList.remove('open'); });
+})();
+</script>
+</body>
+</html>

@@ -3,6 +3,8 @@ import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { LanguageProvider, useCustomer } from "@/i18n/LanguageProvider";
+import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
 
 export const Route = createFileRoute("/auth")({
   validateSearch: (s: Record<string, unknown>): { redirect?: string | undefined } => {
@@ -20,10 +22,18 @@ export const Route = createFileRoute("/auth")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: AuthPage,
+  component: () => (
+    <LanguageProvider>
+      <div className="fixed right-4 top-4 z-10">
+        <LanguageSwitcher />
+      </div>
+      <AuthPage />
+    </LanguageProvider>
+  ),
 });
 
 function AuthPage() {
+  const a = useCustomer().auth;
   const navigate = useNavigate();
   const { redirect } = Route.useSearch();
   const target = redirect ?? "/account";
@@ -51,7 +61,7 @@ function AuthPage() {
         return;
       }
       if (!data.session) {
-        toast.success("Check your email to confirm your account, then sign in.");
+        toast.success(a.confirmEmail);
         setMode("signin");
         return;
       }
@@ -73,7 +83,7 @@ function AuthPage() {
         return;
       }
       setResetSent(true);
-      toast.success("Reset link sent. Check your email.");
+      toast.success(a.resetSentToast);
     } finally {
       setBusy(false);
     }
@@ -92,28 +102,27 @@ function AuthPage() {
 
           {resetSent ? (
             <>
-              <h1 className="mt-3 text-2xl font-semibold tracking-[-0.02em]">Check your email</h1>
+              <h1 className="mt-3 text-2xl font-semibold tracking-[-0.02em]">{a.checkEmailTitle}</h1>
               <p className="mt-2 text-sm text-muted-foreground">
-                If {email} has a RobotAI account, a password reset link is on its way. The link works once and
-                expires soon.
+                {a.checkEmailBody(email)}
               </p>
               <button
                 type="button"
                 onClick={closeForgot}
                 className="mono-label mt-6 inline-flex w-full items-center justify-center rounded-md border border-border px-4 py-2.5 text-foreground transition-colors hover:bg-accent"
               >
-                Back to sign in
+                {a.backToSignIn}
               </button>
             </>
           ) : (
             <form onSubmit={sendResetLink}>
-              <h1 className="mt-3 text-2xl font-semibold tracking-[-0.02em]">Reset your password</h1>
+              <h1 className="mt-3 text-2xl font-semibold tracking-[-0.02em]">{a.resetTitle}</h1>
               <p className="mt-2 text-sm text-muted-foreground">
-                Enter your account email and we'll send you a link to choose a new password.
+                {a.resetBody}
               </p>
 
               <label className="mono-label mt-6 block text-muted-foreground" htmlFor="reset-email">
-                Email
+                {a.email}
               </label>
               <input
                 id="reset-email"
@@ -131,14 +140,14 @@ function AuthPage() {
                 className="mono-label mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-foreground px-4 py-2.5 text-background transition-opacity hover:opacity-90 disabled:opacity-60"
               >
                 {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-                Send reset link
+                {a.sendReset}
               </button>
               <button
                 type="button"
                 onClick={closeForgot}
                 className="mt-4 w-full text-center text-sm text-muted-foreground hover:text-foreground"
               >
-                Back to sign in
+                {a.backToSignIn}
               </button>
             </form>
           )}
@@ -152,10 +161,10 @@ function AuthPage() {
       <form onSubmit={submit} className="w-full max-w-sm rounded-xl border border-border bg-card p-7">
         <span className="mono-label text-primary">RobotAI</span>
         <h1 className="mt-3 text-2xl font-semibold tracking-[-0.02em]">
-          {mode === "signin" ? "Sign in" : "Create account"}
+          {mode === "signin" ? a.signIn : a.createAccount}
         </h1>
         <label className="mono-label mt-6 block text-muted-foreground" htmlFor="email">
-          Email
+          {a.email}
         </label>
         <input
           id="email"
@@ -167,7 +176,7 @@ function AuthPage() {
           className="mt-2 w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
         />
         <label className="mono-label mt-4 block text-muted-foreground" htmlFor="password">
-          Password
+          {a.password}
         </label>
         <input
           id="password"
@@ -185,7 +194,7 @@ function AuthPage() {
             onClick={() => setForgotOpen(true)}
             className="mt-3 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           >
-            Forgot your password?
+            {a.forgot}
           </button>
         ) : null}
         <button
@@ -194,14 +203,14 @@ function AuthPage() {
           className="mono-label mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-foreground px-4 py-2.5 text-background transition-opacity hover:opacity-90 disabled:opacity-60"
         >
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-          {mode === "signin" ? "Sign in" : "Sign up"}
+          {mode === "signin" ? a.signIn : a.signUp}
         </button>
         <button
           type="button"
           onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
           className="mt-4 w-full text-center text-sm text-muted-foreground hover:text-foreground"
         >
-          {mode === "signin" ? "Need an account? Sign up" : "Already have an account? Sign in"}
+          {mode === "signin" ? a.needAccount : a.haveAccount}
         </button>
       </form>
     </div>

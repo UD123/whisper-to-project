@@ -197,4 +197,88 @@ const zh: PricingDict = {
   },
 };
 
-export const pricingDict: Record<Lang, PricingDict> = { en, zh };
+const ja: PricingDict = {
+  eyebrow: "ライセンス",
+  title: "Pose6D 価格プラン",
+  subtitle:
+    "無料評価から始めて、物体モデル単位でライセンスを購入するか、ワークステーション向けの永久ライセンスを導入できます。すべてのライセンスに Pose6D ランタイム、キャリブレーションツール、ドキュメントが含まれます。",
+  tiers: [
+    {
+      id: "demo",
+      name: "Demo",
+      price: "無料",
+      unit: "登録のみ",
+      desc: "サンプル物体モデル付きのフル機能ランタイム。ベンチ評価向けです。",
+      features: [
+        "Pose6D ランタイム（Windows / Linux）",
+        "USBテスト用サンプル物体モデル",
+        "カメラキャリブレーションツール一式",
+        "完全なドキュメントとセットアップガイド",
+        "評価目的での利用のみ",
+      ],
+      cta: "無料の Demo ライセンスを取得",
+      priceId: "pose6d_demo_onetime",
+    },
+    {
+      id: "objects",
+      name: "Objects",
+      price: "$100",
+      unit: "物体モデル1件あたり",
+      desc: "お客様の物体モデル1件を当社が作成する費用です。最初の一歩に最適で、作成した物体モデルをすぐにお試しいただけます。",
+      features: [
+        "Demo のすべての内容",
+        "量産用物体モデル1件",
+        "商用の生産利用",
+        "ご依頼に応じたモデルの再学習",
+        "メールによるエンジニアリングサポート",
+      ],
+      cta: "Objects ライセンスを購入",
+      priceId: "pose6d_objects_onetime",
+      featured: true,
+    },
+    {
+      id: "perpetual",
+      name: "Perpetual",
+      price: "$1,000",
+      unit: "ワークステーション1台あたり・買い切り",
+      desc: "産業用ワークステーション1台で物体モデル数は無制限。データを社内に保持でき、有効期限はありません。",
+      features: [
+        "Objects のすべての内容",
+        "物体モデル数無制限",
+        "産業用ワークステーション1台",
+        "有効期限なし、更新料なし",
+        "優先的な統合サポート",
+      ],
+      cta: "Perpetual ライセンスを購入",
+      priceId: "pose6d_perpetual_onetime",
+    },
+  ],
+  note: "価格は米ドル（USD）表示で、現地の税金は含まれません。ボリューム価格およびインテグレーター向け価格はお問い合わせください — info@robotai.info。",
+  faqTitle: "ライセンスに関するご質問",
+  faq: [
+    {
+      q: "Demo 版と Perpetual 版のソフトウェアの違いは何ですか？",
+      a: "Demo 版と Perpetual 版は同じソフトウェアです。ただし Demo 版では、ときどき物体位置にわずかな誤差が生じます。開発には Demo 版をお使いいただけます。ご満足いただけましたら、Perpetual ライセンスをご購入ください。",
+    },
+    {
+      q: "ライセンスはどのように届きますか？",
+      a: "購入手続きの完了後、ライセンスキーと、ユーザーガイドに記載の認証手順をメールでお送りします。",
+    },
+    {
+      q: "永久ライセンスを別のワークステーションに移せますか？",
+      a: "はい。ご連絡いただければ、新しいマシン用に認証を再発行します。",
+    },
+    {
+      q: "注文書（PO）での購入に対応していますか？",
+      a: "はい — 注文書、基本契約、複数拠点への導入については info@robotai.info までご連絡ください。",
+    },
+  ],
+  success: {
+    eyebrow: "ご注文を確認しました",
+    title: "ご購入ありがとうございます",
+    body: "お支払いを受領しました。ライセンスキーは下に表示されており、プロフィールページの「ライセンス」でいつでも確認できます。ご質問は info@robotai.info までお問い合わせください。",
+    back: "価格ページへ戻る",
+  },
+};
+
+export const pricingDict: Record<Lang, PricingDict> = { en, zh, ja };

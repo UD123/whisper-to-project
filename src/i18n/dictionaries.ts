@@ -1,4 +1,7 @@
-export type Lang = "en" | "zh";
+import type { Lang } from "./lang";
+import { ja } from "./dictionaries.ja";
+
+export type { Lang };
 
 export const en = {
   langName: "English",
@@ -777,4 +780,4 @@ export const zh: Dict = {
   },
 };
 
-export const dictionaries: Record<Lang, Dict> = { en, zh };
+export const dictionaries: Record<Lang, Dict> = { en, zh, ja };

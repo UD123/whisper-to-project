@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { dictionaries, type Dict, type Lang } from "./dictionaries";
+import { dictionaries, type Dict } from "./dictionaries";
+import { customerDict } from "./customer";
+import { HTML_LANG, resolveLang, type Lang } from "./lang";
 
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: Dict };
 
@@ -16,16 +18,11 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   // Read the stored preference after hydration to avoid SSR mismatches.
   useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "zh" || stored === "en") {
-      setLangState(stored);
-      return;
-    }
-    if (navigator.language?.toLowerCase().startsWith("zh")) setLangState("zh");
+    setLangState(resolveLang(window.localStorage.getItem(STORAGE_KEY), navigator.language));
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
+    document.documentElement.lang = HTML_LANG[lang];
   }, [lang]);
 
   const setLang = (l: Lang) => {
@@ -47,4 +44,9 @@ export function useI18n() {
 /** Shorthand for components that only need the dictionary. */
 export function useT() {
   return useContext(LanguageContext).t;
+}
+
+/** Sign-in, Profile, license and purchase messages in the current language. */
+export function useCustomer() {
+  return customerDict[useContext(LanguageContext).lang];
 }

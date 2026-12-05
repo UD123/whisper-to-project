@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CheckCircle2 } from "lucide-react";
-import { LanguageProvider, useI18n } from "@/i18n/LanguageProvider";
+import { LanguageProvider, useCustomer, useI18n } from "@/i18n/LanguageProvider";
 import { pricingDict } from "@/i18n/pricing";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
@@ -30,6 +30,7 @@ export const Route = createFileRoute("/_authenticated/checkout/success")({
 function SuccessPage() {
   const { lang } = useI18n();
   const s = pricingDict[lang].success;
+  const m = useCustomer().purchase;
 
   return (
     <div className="min-h-screen bg-background">
@@ -44,7 +45,7 @@ function SuccessPage() {
         </div>
         <div className="mt-8 flex gap-3">
           <Link to="/account" className="mono-label rounded-md border border-border px-4 py-2.5 hover:bg-muted">
-            My Licenses
+            {m.myLicenses}
           </Link>
           <Link to="/pricing" className="mono-label rounded-md border border-border px-4 py-2.5 hover:bg-muted">
             {s.back}

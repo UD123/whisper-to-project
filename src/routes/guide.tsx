@@ -12,8 +12,10 @@ import { GuideVideo } from "@/components/site/guide/GuideVideo";
 import { GuideAccordion, useGuideAccordion } from "@/components/site/guide/GuideAccordion";
 import { guide } from "@/content/guide";
 import { guideZh } from "@/content/guide.zh";
+import { guideJa } from "@/content/guide.ja";
 import { guideSections } from "@/content/guide-sections";
 import { guideSectionsZh } from "@/content/guide-sections.zh";
+import { guideSectionsJa } from "@/content/guide-sections.ja";
 
 import { guideVideo } from "@/content/guide-media";
 import { GuideSectionBody } from "@/components/site/guide/GuideSectionBlocks";
@@ -63,8 +65,8 @@ function GuidePage() {
 
 function GuideContent() {
   const { lang } = useI18n();
-  const g = lang === "zh" ? guideZh : guide;
-  const sections = lang === "zh" ? guideSectionsZh : guideSections;
+  const g = { en: guide, zh: guideZh, ja: guideJa }[lang];
+  const sections = { en: guideSections, zh: guideSectionsZh, ja: guideSectionsJa }[lang];
   const tabs = g.installation.tabs;
   const [tab, setTab] = useState(tabs[0]!.id);
   const active = tabs.find((t) => t.id === tab) ?? tabs[0]!;
@@ -281,7 +283,7 @@ function GuideContent() {
                                   className="mt-2 inline-flex items-center gap-2 rounded-md bg-foreground px-3 py-1.5 text-sm font-medium text-background transition-opacity hover:opacity-90"
                                 >
                                   <Download className="h-3.5 w-3.5" />
-                                  {lang === "zh" ? `下载 ${s.file}` : `Download ${s.file}`}
+                                  {{ en: `Download ${s.file}`, zh: `下载 ${s.file}`, ja: `${s.file} をダウンロード` }[lang]}
                                 </a>
                               ) : (
                                 <span className="mt-2 inline-flex items-center gap-2 rounded-md border border-dashed border-border bg-background px-3 py-1.5 font-mono text-xs text-muted-foreground">

@@ -11,3 +11,6 @@
 
 - Keep the customer Profile screen at `/account` with personal information and licenses; preserve existing checkout and sign-in destinations.
 - Store personal profile fields in owner-scoped `public.profiles`, accessed through authenticated server functions; keep profile data separate from roles and order history.
+- Site languages are listed once in `src/i18n/lang.ts`; every translated text is a `Record<Lang, …>` (dictionaries, pricing, customer, gallery, manual files), never a two-way `lang === …` branch — a new language must fail the typecheck until all text exists.
+- Sign-in, Profile, license and purchase messages live in `src/i18n/customer.ts`; the Usage Agreement body stays English in every language (owner decision), only its page labels are translated.
+- Each manual language is a standalone `public/user-guide/index.<lang>.html` sharing `public/user-guide/img/`; software interface labels inside it stay in English to match the screenshots.

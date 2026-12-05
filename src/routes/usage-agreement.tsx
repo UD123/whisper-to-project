@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
-import { LanguageProvider } from "@/i18n/LanguageProvider";
+import { LanguageProvider, useCustomer } from "@/i18n/LanguageProvider";
 import { usageAgreement } from "@/content/usage-agreement";
 
 const URL = "https://whisper-to-project.lovable.app/usage-agreement";
@@ -27,13 +27,23 @@ const slug = (t: string) => "s" + t.split(".")[0];
 function UsageAgreementPage() {
   return (
     <LanguageProvider>
+      <AgreementContent />
+    </LanguageProvider>
+  );
+}
+
+// The agreement text itself stays in English; only the page labels follow the site language.
+function AgreementContent() {
+  const l = useCustomer().legal;
+  return (
       <div className="min-h-screen bg-background">
         <Navbar hashBase="/" solid />
         <main className="mx-auto max-w-4xl px-6 pb-20 pt-32">
-          <p className="mono-label text-muted-foreground">Legal</p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-[-0.02em] md:text-4xl">Usage Agreement</h1>
+          <p className="mono-label text-muted-foreground">{l.eyebrow}</p>
+          <h1 className="mt-3 text-3xl font-semibold tracking-[-0.02em] md:text-4xl">{l.title}</h1>
+          {l.englishOnly ? <p className="mt-3 text-sm text-muted-foreground">{l.englishOnly}</p> : null}
           <nav className="mt-8 rounded-md border border-border bg-card p-5">
-            <p className="mono-label mb-3 text-muted-foreground">Contents</p>
+            <p className="mono-label mb-3 text-muted-foreground">{l.contents}</p>
             <ol className="grid gap-1.5 text-base sm:grid-cols-2">
               {usageAgreement.sections.map((s) => (
                 <li key={s.title}>
@@ -56,6 +66,5 @@ function UsageAgreementPage() {
         </main>
         <Footer hashBase="/" />
       </div>
-    </LanguageProvider>
   );
 }

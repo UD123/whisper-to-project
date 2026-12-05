@@ -4,6 +4,8 @@ import { Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { passwordFormSchema } from "@/lib/password-schema";
+import { LanguageProvider, useCustomer } from "@/i18n/LanguageProvider";
+import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
 
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
@@ -22,10 +24,19 @@ export const Route = createFileRoute("/reset-password")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: ResetPasswordPage,
+  component: () => (
+    <LanguageProvider>
+      <div className="fixed right-4 top-4 z-10">
+        <LanguageSwitcher />
+      </div>
+      <ResetPasswordPage />
+    </LanguageProvider>
+  ),
 });
 
 function ResetPasswordPage() {
+  const r = useCustomer().reset;
+  const a = useCustomer().auth;
   const navigate = useNavigate();
   const [checked, setChecked] = useState(false);
   const [recovery, setRecovery] = useState(false);
@@ -64,7 +75,8 @@ function ResetPasswordPage() {
     e.preventDefault();
     const parsed = passwordFormSchema.safeParse({ password, confirm });
     if (!parsed.success) {
-      toast.error(parsed.error.issues[0]?.message ?? "Please check the new password");
+      // The shared rule reports which check failed through the field it names.
+      toast.error(parsed.error.issues[0]?.path[0] === "confirm" ? r.mismatch : r.tooShort);
       return;
     }
 
@@ -77,7 +89,7 @@ function ResetPasswordPage() {
         toast.error(error.message);
         return;
       }
-      toast.success("Password updated. You're signed in.");
+      toast.success(r.updated);
       navigate({ to: "/account" });
     } finally {
       setBusy(false);
@@ -92,17 +104,17 @@ function ResetPasswordPage() {
         {!checked ? (
           <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
             <Loader2 className="h-4 w-4 animate-spin" />
-            Checking your reset link…
+            {r.checking}
           </p>
         ) : recovery ? (
           <form onSubmit={submit}>
-            <h1 className="mt-3 text-2xl font-semibold tracking-[-0.02em]">Choose a new password</h1>
+            <h1 className="mt-3 text-2xl font-semibold tracking-[-0.02em]">{r.chooseTitle}</h1>
             <p className="mt-2 text-sm text-muted-foreground">
-              Enter your new password twice to finish resetting it.
+              {r.chooseBody}
             </p>
 
             <label className="mono-label mt-6 block text-muted-foreground" htmlFor="password">
-              New password
+              {r.newPassword}
             </label>
             <input
               id="password"
@@ -115,7 +127,7 @@ function ResetPasswordPage() {
             />
 
             <label className="mono-label mt-4 block text-muted-foreground" htmlFor="confirm">
-              Confirm new password
+              {r.confirmPassword}
             </label>
             <input
               id="confirm"
@@ -133,20 +145,20 @@ function ResetPasswordPage() {
               className="mono-label mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-foreground px-4 py-2.5 text-background transition-opacity hover:opacity-90 disabled:opacity-60"
             >
               {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-              Update password
+              {r.update}
             </button>
           </form>
         ) : (
           <>
-            <h1 className="mt-3 text-2xl font-semibold tracking-[-0.02em]">This reset link isn't valid</h1>
+            <h1 className="mt-3 text-2xl font-semibold tracking-[-0.02em]">{r.invalidTitle}</h1>
             <p className="mt-2 text-sm text-muted-foreground">
-              Reset links expire after one use. Request a new one from the sign-in page.
+              {r.invalidBody}
             </p>
             <Link
               to="/auth"
               className="mono-label mt-6 inline-flex w-full items-center justify-center rounded-md border border-border px-4 py-2.5 text-foreground transition-colors hover:bg-accent"
             >
-              Back to sign in
+              {a.backToSignIn}
             </Link>
           </>
         )}

@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { useState } from "react";
 import { Check, Loader2 } from "lucide-react";
-import { LanguageProvider, useI18n } from "@/i18n/LanguageProvider";
+import { LanguageProvider, useCustomer, useI18n } from "@/i18n/LanguageProvider";
 import { pricingDict, type PricingTier } from "@/i18n/pricing";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
@@ -91,6 +91,7 @@ function TierCard({ tier }: { tier: PricingTier }) {
   const { openCheckout } = usePaddleCheckout();
   const navigate = useNavigate();
   const claimDemo = useServerFn(claimDemoLicense);
+  const m = useCustomer().purchase;
   const [busy, setBusy] = useState(false);
 
   const buy = async () => {
@@ -100,13 +101,13 @@ function TierCard({ tier }: { tier: PricingTier }) {
       // Purchases are tied to an account so licenses show on My Licenses.
       const { data } = await supabase.auth.getUser();
       if (!data.user) {
-        toast.info("Please sign in or create an account to buy a license.");
+        toast.info(m.signInToBuy);
         navigate({ to: "/auth", search: { redirect: "/pricing" } });
         return;
       }
       if (tier.id === "demo") {
         const r = await claimDemo();
-        toast.success(r.alreadyClaimed ? "You already have a Demo license." : "Your free Demo license is ready.");
+        toast.success(r.alreadyClaimed ? m.demoAlready : m.demoReady);
         navigate({ to: "/account" });
         return;
       }
@@ -119,7 +120,7 @@ function TierCard({ tier }: { tier: PricingTier }) {
       });
     } catch (e) {
       console.error(e);
-      toast.error("Checkout could not be opened. Please try again.");
+      toast.error(m.checkoutError);
     } finally {
       setBusy(false);
     }
