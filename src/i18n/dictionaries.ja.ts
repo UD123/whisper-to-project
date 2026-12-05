@@ -26,7 +26,7 @@ export const ja: Dict = {
   },
   hero: {
     badge: "ディープテック · 産業用コンピュータビジョン",
-    title: "Physical AI：標準的な2D RGBカメラによる6DOF物体姿勢推定",
+    title: "フィジカルAI：標準的な2D RGBカメラによる6DOF物体姿勢推定",
     subtitle:
       "標準的なカメラを3D計測デバイスに変えます。正確な3D座標 (Tx, Ty, Tz, Rx, Ry, Rz) を30 ms未満、サブミリメートル精度で検出。クラウド接続も、高価な3D LiDARやステレオセンサーも不要です。",
     ctaPrimary: "技術デモを予約",

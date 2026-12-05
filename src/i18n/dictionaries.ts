@@ -439,7 +439,7 @@ export const zh: Dict = {
   },
   hero: {
     badge: "深科技 · 工业机器视觉",
-    title: "Physical AI：基于标准 2D RGB 的 6DOF 物体位姿估计",
+    title: "物理 AI：基于标准 2D RGB 的 6DOF 物体位姿估计",
     subtitle:
       "将任意标准相机转变为 3D 测量设备，在 30 毫秒内输出精确的三维坐标（Tx、Ty、Tz、Rx、Ry、Rz），达到亚毫米级精度。无需云连接，也无需昂贵的 3D 激光雷达或立体传感器。",
 
