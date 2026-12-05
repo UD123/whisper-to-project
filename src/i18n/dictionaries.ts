@@ -29,7 +29,7 @@ export const en = {
   },
   hero: {
     badge: "Deeptech · Industrial Computer Vision",
-    title: "3D Vision Simplified: 6DOF Object Pose Estimation via Standard 2D RGB",
+    title: "Physical AI: 6DOF Object Pose Estimation via Standard 2D RGB",
     subtitle:
       "Transform any standard camera into a 3D measurement device. Detect exact 3D coordinates (Tx, Ty, Tz, Rx, Ry, Rz) under 30 ms and sub millimeter precision. No cloud connection or expensive 3D LiDAR or stereo sensors are required.",
     ctaPrimary: "Schedule Technical Demo",
@@ -439,7 +439,7 @@ export const zh: Dict = {
   },
   hero: {
     badge: "深科技 · 工业机器视觉",
-    title: "简化 3D 视觉：基于标准 2D RGB 的 6DOF 物体位姿估计",
+    title: "Physical AI：基于标准 2D RGB 的 6DOF 物体位姿估计",
     subtitle:
       "将任意标准相机转变为 3D 测量设备，在 30 毫秒内输出精确的三维坐标（Tx、Ty、Tz、Rx、Ry、Rz），达到亚毫米级精度。无需云连接，也无需昂贵的 3D 激光雷达或立体传感器。",
 
