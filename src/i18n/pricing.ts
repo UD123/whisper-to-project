@@ -56,7 +56,7 @@ const en: PricingDict = {
       name: "Objects",
       price: "$100",
       unit: "per object model",
-      desc: "License one trained object model for production use. Buy as many as you need.",
+      desc: "Cost of creating one object model for you by us. Good way to start. You can test the your object model right away .",
       features: [
         "Everything in Demo",
         "One production object model",
