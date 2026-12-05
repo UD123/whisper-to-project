@@ -31,7 +31,7 @@ export type PricingDict = {
 
 const en: PricingDict = {
   eyebrow: "Licensing",
-  title: "Pose6D License Options",
+  title: "Pose6D Price Options",
   subtitle:
     "Start with a free evaluation, license individual object models, or deploy a perpetual workstation license. All licenses include the Pose6D runtime, calibration tools and documentation.",
   tiers: [
