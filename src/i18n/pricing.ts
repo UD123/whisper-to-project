@@ -73,7 +73,7 @@ const en: PricingDict = {
       name: "Perpetual",
       price: "$1,000",
       unit: "per workstation, one-time",
-      desc: "Unlimited object models on one industrial workstation, with no expiry.",
+      desc: "Unlimited object models on one industrial workstation, keep your data private with no expiry.",
       features: [
         "Everything in Objects",
         "Unlimited object models",
