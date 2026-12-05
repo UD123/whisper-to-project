@@ -14,3 +14,5 @@
 - Site languages are listed once in `src/i18n/lang.ts`; every translated text is a `Record<Lang, …>` (dictionaries, pricing, customer, gallery, manual files), never a two-way `lang === …` branch — a new language must fail the typecheck until all text exists.
 - Sign-in, Profile, license and purchase messages live in `src/i18n/customer.ts`; the Usage Agreement body stays English in every language (owner decision), only its page labels are translated.
 - Each manual language is a standalone `public/user-guide/index.<lang>.html` sharing `public/user-guide/img/`; software interface labels inside it stay in English to match the screenshots.
+
+- Sign-in emails are sent by Lovable's managed email from `src/routes/lovable/email/auth/webhook.ts` with templates in `src/lib/email-templates/`; keep `/lovable/*` out of every middleware and redirect, and keep the `entities` alias in `vite.config.ts` — both are required for those emails to send.
