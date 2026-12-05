@@ -10,4 +10,4 @@
 - [x] Preserve the pre-Chinese-update version as a tracked rollback reference (Git tag creation is blocked)
 - [x] Request publication of the current Chinese Pricing update
 - [x] Japanese version: site, Pricing, Download, Manual, sign-in, Profile and license messages (agreement text stays English)
-- [ ] Publish the Japanese version
+- [x] Publish the Japanese version (requested)
