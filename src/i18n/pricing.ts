@@ -45,7 +45,7 @@ const en: PricingDict = {
       features: [
         "Pose6D runtime (Windows / Linux)",
         "Runs on CPU with or without GPU (NVIDIA)",
-        "Interface to Multiple Camera Types",
+        "Interface to multiple camera types",
         "Interface to Multiple Robot Types",
         "Camera and Camera Robot Calibration",
         "Local Data Acquisition and Training (No Cloud is required)",
@@ -64,7 +64,7 @@ const en: PricingDict = {
       features: [
         "Pose6D runtime (Windows / Linux)",
         "Runs on CPU with or without GPU (NVIDIA)",
-        "Interface to Multiple Camera Types",
+        "Interface to multiple camera types",
         "Interface to Multiple Robot Types",
         "Camera and Camera Robot Calibration",
         "Local Data Acquisition and Training (No Cloud is required)",
@@ -84,7 +84,7 @@ const en: PricingDict = {
       features: [
         "Pose6D runtime (Windows / Linux)",
         "Runs on CPU with or without GPU (NVIDIA)",
-        "Interface to Multiple Camera Types",
+        "Interface to multiple camera types",
         "Interface to Multiple Robot Types",
         "Camera and Camera Robot Calibration",
         "Local Data Acquisition and Training (No Cloud is required)",
