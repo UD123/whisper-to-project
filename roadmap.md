@@ -14,3 +14,5 @@
 
 - [x] Rename right-hand card Perpetual + Support, display USD 3,000, and copy all Educational details with eight support hours
 - [x] Copy no-registration, evaluation-only terms and Get Software download link literally per owner confirmation
+
+- [x] Replace middle Objects card with Perpetual copied from the support card, excluding the eight support hours, in all languages

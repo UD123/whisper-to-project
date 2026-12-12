@@ -1,7 +1,7 @@
 import type { Lang } from "./dictionaries";
 
 export type PricingTier = {
-  id: "demo" | "objects" | "perpetual";
+  id: "demo" | "perpetual-standard" | "perpetual";
   name: string;
   price: string;
   unit: string;
@@ -33,7 +33,7 @@ const en: PricingDict = {
   eyebrow: "Licensing",
   title: "Pose6D Price Options",
   subtitle:
-    "Start with a free evaluation, license individual object models, or deploy a perpetual workstation license. All licenses include the Pose6D runtime, calibration tools and documentation.",
+    "Start with the free Educational version, or choose Perpetual or Perpetual + Support. All licenses include the Pose6D runtime, calibration tools and documentation.",
   tiers: [
     {
       id: "demo",
@@ -55,20 +55,23 @@ const en: PricingDict = {
       href: "/download",
     },
     {
-      id: "objects",
-      name: "Objects",
-      price: "$100",
-      unit: "per object model",
-      desc: "Cost of creating one object model for you by us. Good way to start. You can test the your object model right away .",
+      id: "perpetual-standard",
+      name: "Perpetual",
+      price: "$3,000",
+      unit: "no registration",
+      desc: "Full runtime, unlimited object models for test and evaluation",
       features: [
-        "Everything in Educational version",
-        "One production object model",
-        "Commercial production use",
-        "Model retraining on request",
-        "Email engineering support",
+        "Pose6D runtime (Windows / Linux)",
+        "Runs on CPU with or without GPU (NVIDIA)",
+        "Interface to Multiple Camera Types",
+        "Interface to Multiple Robot Types",
+        "Camera and Camera Robot Calibration",
+        "Local Data Acquisition and Training (No Cloud is required)",
+        "Full documentation and setup guide",
+        "Evaluation use only",
       ],
-      cta: "Buy Objects license",
-      priceId: "pose6d_objects_onetime",
+      cta: "Get Software",
+      href: "/download",
       featured: true,
     },
     {
@@ -124,7 +127,7 @@ const zh: PricingDict = {
   eyebrow: "授权许可",
   title: "Pose6D 价格方案",
   subtitle:
-    "先免费评测，再按物体模型购买许可，或直接部署永久工作站许可。所有许可均包含 Pose6D 运行时、标定工具与完整文档。",
+    "先使用免费的教育版，或选择永久版或永久版 + 技术支持。所有许可均包含 Pose6D 运行时、标定工具与完整文档。",
   tiers: [
     {
       id: "demo",
@@ -146,20 +149,23 @@ const zh: PricingDict = {
       href: "/download",
     },
     {
-      id: "objects",
-      name: "物体许可",
-      price: "$100",
-      unit: "每个物体模型",
-      desc: "此费用用于由我们为您创建一个物体模型，是开始使用的好方式。模型创建后，您即可立即测试自己的物体模型。",
+      id: "perpetual-standard",
+      name: "永久版",
+      price: "$3,000",
+      unit: "无需注册",
+      desc: "完整运行时，不限物体模型数量，用于测试和评测",
       features: [
-        "包含教育版全部内容",
-        "一个生产用物体模型",
-        "可用于商业生产",
-        "可申请模型再训练",
-        "邮件技术支持",
+        "Pose6D 运行时（Windows / Linux）",
+        "在 CPU 上运行，可搭配或不搭配 GPU（NVIDIA）",
+        "支持多种相机类型的接口",
+        "支持多种机器人类型的接口",
+        "相机标定及相机与机器人标定",
+        "本地数据采集与训练（无需云端）",
+        "完整文档与安装指南",
+        "仅限评测用途",
       ],
-      cta: "购买物体许可",
-      priceId: "pose6d_objects_onetime",
+      cta: "获取软件",
+      href: "/download",
       featured: true,
     },
     {
@@ -215,7 +221,7 @@ const ja: PricingDict = {
   eyebrow: "ライセンス",
   title: "Pose6D 価格プラン",
   subtitle:
-    "無料評価から始めて、物体モデル単位でライセンスを購入するか、ワークステーション向けの永久ライセンスを導入できます。すべてのライセンスに Pose6D ランタイム、キャリブレーションツール、ドキュメントが含まれます。",
+    "無料の教育版から始めるか、永久版または永久版 + サポートをお選びいただけます。すべてのライセンスに Pose6D ランタイム、キャリブレーションツール、ドキュメントが含まれます。",
   tiers: [
     {
       id: "demo",
@@ -237,20 +243,23 @@ const ja: PricingDict = {
       href: "/download",
     },
     {
-      id: "objects",
-      name: "Objects",
-      price: "$100",
-      unit: "物体モデル1件あたり",
-      desc: "お客様の物体モデル1件を当社が作成する費用です。最初の一歩に最適で、作成した物体モデルをすぐにお試しいただけます。",
+      id: "perpetual-standard",
+      name: "永久版",
+      price: "$3,000",
+      unit: "登録不要",
+      desc: "フル機能ランタイム。テストと評価用の物体モデル数は無制限です",
       features: [
-        "教育版のすべての内容",
-        "量産用物体モデル1件",
-        "商用の生産利用",
-        "ご依頼に応じたモデルの再学習",
-        "メールによるエンジニアリングサポート",
+        "Pose6D ランタイム（Windows / Linux）",
+        "CPUで動作、GPU（NVIDIA）の有無を問わず利用可能",
+        "複数のカメラタイプへのインターフェース",
+        "複数のロボットタイプへのインターフェース",
+        "カメラおよびカメラ・ロボットのキャリブレーション",
+        "ローカルでのデータ取得と学習（クラウド不要）",
+        "完全なドキュメントとセットアップガイド",
+        "評価目的での利用のみ",
       ],
-      cta: "Objects ライセンスを購入",
-      priceId: "pose6d_objects_onetime",
+      cta: "ソフトウェアを入手",
+      href: "/download",
       featured: true,
     },
     {

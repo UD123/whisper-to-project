@@ -16,5 +16,6 @@
 - Each manual language is a standalone `public/user-guide/index.<lang>.html` sharing `public/user-guide/img/`; software interface labels inside it stay in English to match the screenshots.
 - The educational pricing card uses a direct `/download` Link without a checkout price ID; keep its legacy `demo` ID stable to avoid changing historical order mappings.
 - The support pricing card also links directly to `/download` with no checkout price ID, per the literal-copy requirement; do not modify historical Paddle prices for this display-only offer.
+- Use `perpetual-standard` for the middle display-only Perpetual card, preserving the support card's legacy `perpetual` ID and historical Objects order mappings.
 
 - Sign-in emails are sent by Lovable's managed email from `src/routes/lovable/email/auth/webhook.ts` with templates in `src/lib/email-templates/`; keep `/lovable/*` out of every middleware and redirect, and keep the `entities` alias in `vite.config.ts` — both are required for those emails to send.

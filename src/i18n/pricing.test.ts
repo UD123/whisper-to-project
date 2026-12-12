@@ -21,4 +21,12 @@ for (const lang of LANGS) {
     assert.equal(tier.href, "/download");
     assert.equal(tier.priceId, undefined);
   });
+  test(`${lang}: middle Perpetual option keeps the copied price and direct download access`, () => {
+    const tier = pricingDict[lang].tiers[1];
+    assert.ok(tier);
+    assert.equal(tier.id, "perpetual-standard");
+    assert.equal(tier.price, "$3,000");
+    assert.equal(tier.href, "/download");
+    assert.equal(tier.priceId, undefined);
+  });
 }
