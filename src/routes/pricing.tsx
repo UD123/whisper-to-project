@@ -150,14 +150,14 @@ function TierCard({ tier }: { tier: PricingTier }) {
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
           {tier.cta}
         </button>
-      ) : tier.href === "/download" ? (
+      ) : tier.href === "/download" ? (tier.id === "demo" ? (
         <Link
           to="/download"
           className="mono-label mt-7 inline-flex items-center justify-center rounded-md border border-border px-4 py-2.5 transition-colors hover:bg-muted"
         >
           {tier.cta}
         </Link>
-      ) : (
+      ) : null) : (
         <a
           href={tier.href}
           className="mono-label mt-7 inline-flex items-center justify-center rounded-md border border-border px-4 py-2.5 transition-colors hover:bg-muted"
@@ -169,7 +169,7 @@ function TierCard({ tier }: { tier: PricingTier }) {
         <Link
           to="/"
           hash="evaluation"
-          className="mono-label mt-3 inline-flex items-center justify-center rounded-md bg-foreground px-4 py-2.5 text-background transition-opacity hover:opacity-90"
+          className="mono-label mt-7 inline-flex items-center justify-center rounded-md bg-foreground px-4 py-2.5 text-background transition-opacity hover:opacity-90"
         >
           {pricingDict[lang].getLicense}
         </Link>
