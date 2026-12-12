@@ -22,6 +22,6 @@ describe("Japanese pricing", () => {
     pricingDict[lang].tiers.map((t) => [t.id, t.priceId, t.id === "demo" ? "" : t.price]);
   test("keeps the same products and USD prices as English", () => {
     assert.deepEqual(products("ja"), products("en"));
-    assert.deepEqual(pricingDict.ja.tiers.slice(1).map((t) => t.price), ["$100", "$1,000"]);
+    assert.deepEqual(pricingDict.ja.tiers.slice(1).map((t) => t.price), ["$100", "$3,000"]);
   });
 });

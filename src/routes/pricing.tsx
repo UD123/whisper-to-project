@@ -12,7 +12,7 @@ import { toast } from "sonner";
 
 const title = "Pose6D Licensing & Pricing | RobotAI";
 const description =
-  "Pose6D license options: free evaluation, per-object production licenses at $100, and a $1,000 perpetual workstation license.";
+  "Pose6D license options: free evaluation, per-object production licenses at $100, and a $3,000 Perpetual + Support option with eight hours of technical team support.";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({

@@ -14,4 +14,11 @@ for (const lang of LANGS) {
     assert.equal(tier.priceId, undefined);
     assert.equal(tier.price, freePrices[lang]);
   });
+  test(`${lang}: support option displays USD 3,000 and opens Download without checkout`, () => {
+    const tier = pricingDict[lang].tiers.find((item) => item.id === "perpetual");
+    assert.ok(tier);
+    assert.equal(tier.price, "$3,000");
+    assert.equal(tier.href, "/download");
+    assert.equal(tier.priceId, undefined);
+  });
 }

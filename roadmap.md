@@ -11,3 +11,6 @@
 - [x] Request publication of the current Chinese Pricing update
 - [x] Japanese version: site, Pricing, Download, Manual, sign-in, Profile and license messages (agreement text stays English)
 - [x] Publish the Japanese version (requested)
+
+- [x] Rename right-hand card Perpetual + Support, display USD 3,000, and copy all Educational details with eight support hours
+- [x] Copy no-registration, evaluation-only terms and Get Software download link literally per owner confirmation
