@@ -19,5 +19,6 @@
 - Use `perpetual-standard` for the middle display-only Perpetual card, preserving the support card's legacy `perpetual` ID and historical Objects order mappings.
 - Keep unavailable pricing benefits in each translated tier's `excludedFeatures`; render them struck through with a red X instead of a checkmark so they are not presented as included.
 - Keep translated pricing license notices in `licenseNotice` and render their text with the destructive color token, so warnings remain distinct from included and excluded benefits.
+- Render the Linux platform button's Evaluation destination with a TanStack Link and hash, preserving in-app navigation while external downloads remain anchors.
 
 - Sign-in emails are sent by Lovable's managed email from `src/routes/lovable/email/auth/webhook.ts` with templates in `src/lib/email-templates/`; keep `/lovable/*` out of every middleware and redirect, and keep the `entities` alias in `vite.config.ts` — both are required for those emails to send.

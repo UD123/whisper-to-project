@@ -9,8 +9,6 @@ const description = "Download Pose6D for Windows or Linux. Runtime, calibration 
 
 const WINDOWS_URL =
   "https://github.com/RobotAI-Global/pose6d-deploy/releases/download/v01.13-windows/pose6d_0113.exe";
-const TEMP_LINUX_URL =
-  "https://github.com/RobotAI-Global/pose6d-deploy/releases/download/v18.15-linux-cpu/Pose6D-1815";
 
 export const Route = createFileRoute("/download")({
   head: () => ({
@@ -85,7 +83,7 @@ function DownloadContent() {
           desc={d.linux.desc}
           file={d.linux.file}
           button={d.linux.button}
-          href={TEMP_LINUX_URL}
+          href="/#evaluation"
           note={d.linux.note}
         />
       </div>
@@ -178,6 +176,16 @@ function PlatformCard({
       )}
 
       <div className="mt-auto flex flex-col gap-3 pt-8">
+        {href === "/#evaluation" ? (
+          <Link
+            to="/"
+            hash="evaluation"
+            className="inline-flex items-center justify-center gap-2 rounded-md bg-foreground px-5 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
+          >
+            <Download className="h-4 w-4" />
+            {button}
+          </Link>
+        ) : (
         <a
           href={href}
           rel="noopener noreferrer"
@@ -186,6 +194,7 @@ function PlatformCard({
           <Download className="h-4 w-4" />
           {button}
         </a>
+        )}
         <p className="flex items-start gap-2 text-xs text-muted-foreground">
           <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span>{note}</span>
