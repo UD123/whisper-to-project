@@ -59,7 +59,7 @@ const en: PricingDict = {
       id: "perpetual-standard",
       name: "Perpetual",
       price: "$1,000",
-      unit: "no registration",
+      unit: "registration for license",
       desc: "Full runtime, unlimited object models for test and evaluation",
       features: [
         "Pose6D runtime (Windows / Linux)",
@@ -79,7 +79,7 @@ const en: PricingDict = {
       id: "perpetual",
       name: "Perpetual + Support",
       price: "$3,000",
-      unit: "no registration",
+      unit: "registration for license",
       desc: "Full runtime, unlimited object models for test and evaluation",
       features: [
         "Pose6D runtime (Windows / Linux)",
@@ -154,7 +154,7 @@ const zh: PricingDict = {
       id: "perpetual-standard",
       name: "永久版",
       price: "$1,000",
-      unit: "无需注册",
+      unit: "注册以获取许可",
       desc: "完整运行时，不限物体模型数量，用于测试和评测",
       features: [
         "Pose6D 运行时（Windows / Linux）",
@@ -174,7 +174,7 @@ const zh: PricingDict = {
       id: "perpetual",
       name: "永久版 + 技术支持",
       price: "$3,000",
-      unit: "无需注册",
+      unit: "注册以获取许可",
       desc: "完整运行时，不限物体模型数量，用于测试和评测",
       features: [
         "Pose6D 运行时（Windows / Linux）",
@@ -249,7 +249,7 @@ const ja: PricingDict = {
       id: "perpetual-standard",
       name: "永久版",
       price: "$1,000",
-      unit: "登録不要",
+      unit: "ライセンス取得のための登録",
       desc: "フル機能ランタイム。テストと評価用の物体モデル数は無制限です",
       features: [
         "Pose6D ランタイム（Windows / Linux）",
@@ -269,7 +269,7 @@ const ja: PricingDict = {
       id: "perpetual",
       name: "永久版 + サポート",
       price: "$3,000",
-      unit: "登録不要",
+      unit: "ライセンス取得のための登録",
       desc: "フル機能ランタイム。テストと評価用の物体モデル数は無制限です",
       features: [
         "Pose6D ランタイム（Windows / Linux）",
