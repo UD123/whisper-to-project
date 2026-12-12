@@ -1,0 +1,17 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { pricingDict } from "./pricing";
+import { LANGS, type Lang } from "./lang";
+
+const freePrices: Record<Lang, string> = { en: "Free", zh: "免费", ja: "無料" };
+
+for (const lang of LANGS) {
+  test(`${lang}: educational software is free and opens Download without checkout`, () => {
+    const tier = pricingDict[lang].tiers[0];
+    assert.ok(tier);
+    assert.equal(tier.id, "demo");
+    assert.equal(tier.href, "/download");
+    assert.equal(tier.priceId, undefined);
+    assert.equal(tier.price, freePrices[lang]);
+  });
+}

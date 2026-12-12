@@ -3,7 +3,7 @@
 - [x] License key on Thank-you page and My Licenses page
 - [x] One license per purchase
 - [x] Refunds mark order refunded and revoke key
-- [x] Demo license free ($0), registration only, no payment
+- [x] Educational version free, no registration; Get Software opens Download
 - [x] Replace My Licenses with a top-right Profile entry and editable personal information alongside licenses
 - [x] Add Demo vs Perpetual question to Pricing "Licensing questions", then publish
 - [x] Prepare a Japanese-version plan and report language coverage issues

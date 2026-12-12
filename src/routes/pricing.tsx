@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { useState } from "react";
 import { Check, Loader2 } from "lucide-react";
@@ -8,8 +8,6 @@ import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 import { usePaddleCheckout } from "@/hooks/usePaddleCheckout";
-import { useServerFn } from "@tanstack/react-start";
-import { claimDemoLicense } from "@/utils/payments.functions";
 import { toast } from "sonner";
 
 const title = "Pose6D Licensing & Pricing | RobotAI";
@@ -90,7 +88,6 @@ function PricingLayout() {
 function TierCard({ tier }: { tier: PricingTier }) {
   const { openCheckout } = usePaddleCheckout();
   const navigate = useNavigate();
-  const claimDemo = useServerFn(claimDemoLicense);
   const m = useCustomer().purchase;
   const [busy, setBusy] = useState(false);
 
@@ -103,12 +100,6 @@ function TierCard({ tier }: { tier: PricingTier }) {
       if (!data.user) {
         toast.info(m.signInToBuy);
         navigate({ to: "/auth", search: { redirect: "/pricing" } });
-        return;
-      }
-      if (tier.id === "demo") {
-        const r = await claimDemo();
-        toast.success(r.alreadyClaimed ? m.demoAlready : m.demoReady);
-        navigate({ to: "/account" });
         return;
       }
       await openCheckout({
@@ -158,6 +149,13 @@ function TierCard({ tier }: { tier: PricingTier }) {
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
           {tier.cta}
         </button>
+      ) : tier.href === "/download" ? (
+        <Link
+          to="/download"
+          className="mono-label mt-7 inline-flex items-center justify-center rounded-md border border-border px-4 py-2.5 transition-colors hover:bg-muted"
+        >
+          {tier.cta}
+        </Link>
       ) : (
         <a
           href={tier.href}

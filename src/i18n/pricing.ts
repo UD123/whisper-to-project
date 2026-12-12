@@ -37,19 +37,22 @@ const en: PricingDict = {
   tiers: [
     {
       id: "demo",
-      name: "Demo",
+      name: "Educational version",
       price: "Free",
-      unit: "registration only",
-      desc: "Full runtime with a sample object model for bench evaluation.",
+      unit: "no registration",
+      desc: "Full runtime, unlimited object models for test and evaluation",
       features: [
         "Pose6D runtime (Windows / Linux)",
-        "Sample USB test object model",
-        "Camera calibration toolset",
+        "Runs on CPU with or without GPU (NVIDIA)",
+        "Interface to Multiple Camera Types",
+        "Interface to Multiple Robot Types",
+        "Camera and Camera Robot Calibration",
+        "Local Data Acquisition and Training (No Cloud is required)",
         "Full documentation and setup guide",
         "Evaluation use only",
       ],
-      cta: "Get free Demo license",
-      priceId: "pose6d_demo_onetime",
+      cta: "Get Software",
+      href: "/download",
     },
     {
       id: "objects",
@@ -58,7 +61,7 @@ const en: PricingDict = {
       unit: "per object model",
       desc: "Cost of creating one object model for you by us. Good way to start. You can test the your object model right away .",
       features: [
-        "Everything in Demo",
+        "Everything in Educational version",
         "One production object model",
         "Commercial production use",
         "Model retraining on request",
@@ -89,8 +92,8 @@ const en: PricingDict = {
   faqTitle: "Licensing questions",
   faq: [
     {
-      q: "What is the difference between Demo and Perpetual software versions?",
-      a: "Demo version and Perpetual are the same. However, the Demo version will generate a small object position error once in a while. You can use the Demo version for development. When you are satisfied — purchase the Perpetual license.",
+      q: "What is the difference between Educational and Perpetual software versions?",
+      a: "Educational version and Perpetual are the same. However, the Educational version will generate a small object position error once in a while. You can use the Educational version for development. When you are satisfied — purchase the Perpetual license.",
     },
     {
       q: "How is a license delivered?",
@@ -121,19 +124,22 @@ const zh: PricingDict = {
   tiers: [
     {
       id: "demo",
-      name: "评测版",
+      name: "教育版",
       price: "免费",
-      unit: "仅需注册",
-      desc: "完整运行时与示例物体模型，用于台架评测。",
+      unit: "无需注册",
+      desc: "完整运行时，不限物体模型数量，用于测试和评测",
       features: [
         "Pose6D 运行时（Windows / Linux）",
-        "示例 USB 测试物体模型",
-        "相机标定工具集",
+        "在 CPU 上运行，可搭配或不搭配 GPU（NVIDIA）",
+        "支持多种相机类型的接口",
+        "支持多种机器人类型的接口",
+        "相机标定及相机与机器人标定",
+        "本地数据采集与训练（无需云端）",
         "完整文档与安装指南",
         "仅限评测用途",
       ],
-      cta: "免费获取评测许可",
-      priceId: "pose6d_demo_onetime",
+      cta: "获取软件",
+      href: "/download",
     },
     {
       id: "objects",
@@ -142,7 +148,7 @@ const zh: PricingDict = {
       unit: "每个物体模型",
       desc: "此费用用于由我们为您创建一个物体模型，是开始使用的好方式。模型创建后，您即可立即测试自己的物体模型。",
       features: [
-        "包含评测版全部内容",
+        "包含教育版全部内容",
         "一个生产用物体模型",
         "可用于商业生产",
         "可申请模型再训练",
@@ -173,8 +179,8 @@ const zh: PricingDict = {
   faqTitle: "许可常见问题",
   faq: [
     {
-      q: "评测版和永久版软件有什么区别？",
-      a: "评测版与永久版功能相同，但评测版偶尔会产生较小的物体定位误差。您可以先用评测版进行开发，满意后购买永久许可。",
+      q: "教育版和永久版软件有什么区别？",
+      a: "教育版与永久版功能相同，但教育版偶尔会产生较小的物体定位误差。您可以先用教育版进行开发，满意后购买永久许可。",
     },
     {
       q: "许可如何交付？",
@@ -205,19 +211,22 @@ const ja: PricingDict = {
   tiers: [
     {
       id: "demo",
-      name: "Demo",
+      name: "教育版",
       price: "無料",
-      unit: "登録のみ",
-      desc: "サンプル物体モデル付きのフル機能ランタイム。ベンチ評価向けです。",
+      unit: "登録不要",
+      desc: "フル機能ランタイム。テストと評価用の物体モデル数は無制限です",
       features: [
         "Pose6D ランタイム（Windows / Linux）",
-        "USBテスト用サンプル物体モデル",
-        "カメラキャリブレーションツール一式",
+        "CPUで動作、GPU（NVIDIA）の有無を問わず利用可能",
+        "複数のカメラタイプへのインターフェース",
+        "複数のロボットタイプへのインターフェース",
+        "カメラおよびカメラ・ロボットのキャリブレーション",
+        "ローカルでのデータ取得と学習（クラウド不要）",
         "完全なドキュメントとセットアップガイド",
         "評価目的での利用のみ",
       ],
-      cta: "無料の Demo ライセンスを取得",
-      priceId: "pose6d_demo_onetime",
+      cta: "ソフトウェアを入手",
+      href: "/download",
     },
     {
       id: "objects",
@@ -226,7 +235,7 @@ const ja: PricingDict = {
       unit: "物体モデル1件あたり",
       desc: "お客様の物体モデル1件を当社が作成する費用です。最初の一歩に最適で、作成した物体モデルをすぐにお試しいただけます。",
       features: [
-        "Demo のすべての内容",
+        "教育版のすべての内容",
         "量産用物体モデル1件",
         "商用の生産利用",
         "ご依頼に応じたモデルの再学習",
@@ -257,8 +266,8 @@ const ja: PricingDict = {
   faqTitle: "ライセンスに関するご質問",
   faq: [
     {
-      q: "Demo 版と Perpetual 版のソフトウェアの違いは何ですか？",
-      a: "Demo 版と Perpetual 版は同じソフトウェアです。ただし Demo 版では、ときどき物体位置にわずかな誤差が生じます。開発には Demo 版をお使いいただけます。ご満足いただけましたら、Perpetual ライセンスをご購入ください。",
+      q: "教育版と Perpetual 版のソフトウェアの違いは何ですか？",
+      a: "教育版と Perpetual 版は同じソフトウェアです。ただし教育版では、ときどき物体位置にわずかな誤差が生じます。開発には教育版をお使いいただけます。ご満足いただけましたら、Perpetual ライセンスをご購入ください。",
     },
     {
       q: "ライセンスはどのように届きますか？",
