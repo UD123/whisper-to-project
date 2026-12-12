@@ -6,8 +6,6 @@ const base = {
   name: " Jane Kaplan ",
   email: "jane@factory.com",
   interest: "Technical" as const,
-  company: "Precision Metal Works",
-  application: "Bin Picking",
   notes: "Shiny parts",
 };
 
@@ -17,10 +15,7 @@ describe("evaluation request → Google Form", () => {
     assert.equal(p.get("entry.1154732239"), "jane@factory.com");
     assert.equal(p.get("entry.106118704"), "Jane Kaplan");
     assert.equal(p.get("entry.575403791"), "Technical");
-    assert.equal(
-      p.get("entry.621295887"),
-      "Company: Precision Metal Works\nApplication: Bin Picking\nShiny parts",
-    );
+    assert.equal(p.get("entry.621295887"), "Shiny parts");
   });
 
   test("rejects an invalid email", () => {

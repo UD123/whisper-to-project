@@ -34,8 +34,6 @@ export function DemoForm() {
                   name: get("name"),
                   email: get("email"),
                   interest: get("interest") as Interest,
-                  company: get("company"),
-                  application: get("application"),
                   notes: get("notes"),
                 });
                 form.reset();
@@ -56,23 +54,6 @@ export function DemoForm() {
               type="email"
               placeholder={t.demo.emailPlaceholder}
             />
-            <Field label={t.demo.company} name="company" placeholder={t.demo.companyPlaceholder} />
-            <label className="flex flex-col gap-2">
-              <span className="mono-label text-muted-foreground">{t.demo.application}</span>
-              <select
-                name="application"
-                required
-                defaultValue=""
-                className="h-11 rounded-md border border-border bg-card px-3 text-sm transition-colors duration-200 outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
-              >
-                <option value="" disabled>
-                  {t.demo.applicationPlaceholder}
-                </option>
-                {t.demo.options.map((o) => (
-                  <option key={o}>{o}</option>
-                ))}
-              </select>
-            </label>
             <label className="flex flex-col gap-2 sm:col-span-2">
               <span className="mono-label text-muted-foreground">{t.demo.interest}</span>
               <select name="interest" required defaultValue="" className="h-11 rounded-md border border-border bg-card px-3 text-sm transition-colors duration-200 outline-none focus:border-primary focus:ring-2 focus:ring-primary/15">

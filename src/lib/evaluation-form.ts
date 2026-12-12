@@ -12,8 +12,6 @@ export type EvaluationRequest = {
   name: string;
   email: string;
   interest: Interest;
-  company: string;
-  application: string;
   notes: string;
 };
 
@@ -25,14 +23,7 @@ export function buildEvaluationPayload(r: EvaluationRequest): URLSearchParams {
   const name = clean(r.name, 100);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Invalid email");
   if (!name) throw new Error("Name required");
-  // The Google Form has no Company / Application questions, so they travel in Notes.
-  const notes = [
-    `Company: ${clean(r.company, 150)}`,
-    `Application: ${clean(r.application, 100)}`,
-    clean(r.notes, 2000),
-  ]
-    .filter((line) => !/^(Company|Application): $/.test(line) && line !== "")
-    .join("\n");
+  const notes = clean(r.notes, 2000);
   return new URLSearchParams({
     "entry.1154732239": email,
     "entry.106118704": name,
