@@ -70,10 +70,11 @@ export function Navbar({
             variant={section === "account" ? "secondary" : "outline"}
             className="gap-2 px-2 sm:px-3"
           >
-            <Link to="/account" aria-label={t.nav.account} title={t.nav.account} aria-current={section === "account" ? "page" : undefined}>
+            {/* Owner decision: Profile opens the Evaluation form for now; /account stays reachable by URL. */}
+            <a href={`${hashBase}#evaluation`} aria-label={t.nav.account} title={t.nav.account}>
               <UserRound className="h-4 w-4" />
               <span className="hidden md:inline">{t.nav.account}</span>
-            </Link>
+            </a>
           </Button>
 
           <Button
