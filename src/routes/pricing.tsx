@@ -12,7 +12,7 @@ import { toast } from "sonner";
 
 const title = "Pose6D Licensing & Pricing | RobotAI";
 const description =
-  "Pose6D price options: free Educational version, $3,000 Perpetual, and $3,000 Perpetual + Support with eight hours of technical team support.";
+  "Pose6D price options: free Educational version, $1,000 Perpetual, and $3,000 Perpetual + Support with eight hours of technical team support.";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({

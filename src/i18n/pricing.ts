@@ -57,7 +57,7 @@ const en: PricingDict = {
     {
       id: "perpetual-standard",
       name: "Perpetual",
-      price: "$3,000",
+      price: "$1,000",
       unit: "no registration",
       desc: "Full runtime, unlimited object models for test and evaluation",
       features: [
@@ -151,7 +151,7 @@ const zh: PricingDict = {
     {
       id: "perpetual-standard",
       name: "永久版",
-      price: "$3,000",
+      price: "$1,000",
       unit: "无需注册",
       desc: "完整运行时，不限物体模型数量，用于测试和评测",
       features: [
@@ -245,7 +245,7 @@ const ja: PricingDict = {
     {
       id: "perpetual-standard",
       name: "永久版",
-      price: "$3,000",
+      price: "$1,000",
       unit: "登録不要",
       desc: "フル機能ランタイム。テストと評価用の物体モデル数は無制限です",
       features: [
