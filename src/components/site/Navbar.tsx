@@ -42,7 +42,7 @@ export function Navbar({
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <a href={`${hashBase}#top`} className="flex min-w-0 items-center gap-3">
           <span className="flex shrink-0 items-center gap-2 whitespace-nowrap text-[17px] font-semibold tracking-tight">
-            <LogoMark className="h-5 w-5 text-primary" />
+            <LogoMark className="h-8 w-8" />
             RobotAI
           </span>
           <span className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-card px-2 py-1 md:inline-flex">

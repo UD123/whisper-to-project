@@ -35,7 +35,7 @@ export function Footer({ hashBase = "" }: { hashBase?: string }) {
         <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-14 md:flex-row md:items-end md:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <LogoMark className="h-5 w-5 text-primary" />
+              <LogoMark className="h-8 w-8" />
               <span className="text-[17px] font-semibold tracking-tight">RobotAI</span>
             </div>
             <p className="mt-3 max-w-sm text-sm text-muted-foreground">{t.footer.tagline}</p>
