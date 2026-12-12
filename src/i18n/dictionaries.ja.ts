@@ -310,7 +310,7 @@ export const ja: Dict = {
   },
   demo: {
     eyebrow: "09 — 評価依頼",
-    title: "お客様の製造部品でRobotAIをお試しください",
+    title: "お客様の対象物・部品でRobotAIをお試しください",
     subtitle: "部品形状と用途をお送りください。お客様の部品で姿勢推定の評価を行い、結果をお返しします。",
     name: "お名前",
     namePlaceholder: "山田 太郎",

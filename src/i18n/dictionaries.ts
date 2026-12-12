@@ -329,7 +329,7 @@ export const en = {
   },
   demo: {
     eyebrow: "09 — Evaluation",
-    title: "Test RobotAI with Your Manufacturing Parts",
+    title: "Test RobotAI with Your Objects/Parts",
     subtitle:
       "Send us your part geometry and application. We return a pose-estimation evaluation on your own components.",
     name: "Name",
@@ -703,7 +703,7 @@ export const zh: Dict = {
   },
   demo: {
     eyebrow: "09 — 评测",
-    title: "用您的生产零件测试 RobotAI",
+    title: "用您的物体/零件测试 RobotAI",
     subtitle: "把零件几何信息与应用场景发给我们，我们会返回针对您自己零件的位姿估计评测。",
     name: "姓名",
     namePlaceholder: "张伟",
