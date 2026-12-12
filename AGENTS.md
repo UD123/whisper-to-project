@@ -22,3 +22,5 @@
 - Render the Linux platform button's Evaluation destination with a TanStack Link and hash, preserving in-app navigation while external downloads remain anchors.
 
 - Sign-in emails are sent by Lovable's managed email from `src/routes/lovable/email/auth/webhook.ts` with templates in `src/lib/email-templates/`; keep `/lovable/*` out of every middleware and redirect, and keep the `entities` alias in `vite.config.ts` — both are required for those emails to send.
+
+- Keep the transparent browser-tab brain mark light in dark mode and dark in light mode using SVG color-scheme styles, so it stays legible without changing the site logo.
