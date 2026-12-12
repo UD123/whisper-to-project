@@ -7,6 +7,7 @@ export type PricingTier = {
   unit: string;
   desc: string;
   features: string[];
+  excludedFeatures?: string[];
   cta: string;
   priceId?: string;
   href?: string;
@@ -52,6 +53,7 @@ const en: PricingDict = {
         "Full documentation and setup guide",
         "Evaluation use only",
       ],
+      excludedFeatures: ["tech team support"],
       cta: "Get Software",
       href: "/download",
     },
@@ -147,6 +149,7 @@ const zh: PricingDict = {
         "完整文档与安装指南",
         "仅限评测用途",
       ],
+      excludedFeatures: ["技术团队支持"],
       cta: "获取软件",
       href: "/download",
     },
@@ -242,6 +245,7 @@ const ja: PricingDict = {
         "完全なドキュメントとセットアップガイド",
         "評価目的での利用のみ",
       ],
+      excludedFeatures: ["技術チームによるサポート"],
       cta: "ソフトウェアを入手",
       href: "/download",
     },

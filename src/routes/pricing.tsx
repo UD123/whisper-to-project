@@ -138,6 +138,11 @@ function TierCard({ tier }: { tier: PricingTier }) {
             <span>{f}</span>
           </li>
         ))}
+        {tier.excludedFeatures?.map((f) => (
+          <li key={f} className="ml-6.5 text-sm text-muted-foreground">
+            <s>{f}</s>
+          </li>
+        ))}
       </ul>
 
       {tier.priceId ? (
