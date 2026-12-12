@@ -19,6 +19,7 @@ export type PricingDict = {
   subtitle: string;
   tiers: PricingTier[];
   note: string;
+  getLicense: string;
   faqTitle: string;
   faq: { q: string; a: string }[];
   success: {
@@ -96,6 +97,7 @@ const en: PricingDict = {
     },
   ],
   note: "Prices in USD, excluding local taxes. Volume and integrator pricing available on request — contact info@robotai.info.",
+  getLicense: "Get License",
   faqTitle: "Licensing questions",
   faq: [
     {
@@ -190,6 +192,7 @@ const zh: PricingDict = {
     },
   ],
   note: "价格以美元计，不含当地税费。批量与集成商价格请联系 info@robotai.info。",
+  getLicense: "获取许可",
   faqTitle: "许可常见问题",
   faq: [
     {
@@ -284,6 +287,7 @@ const ja: PricingDict = {
     },
   ],
   note: "価格は米ドル（USD）表示で、現地の税金は含まれません。ボリューム価格およびインテグレーター向け価格はお問い合わせください — info@robotai.info。",
+  getLicense: "ライセンスを取得",
   faqTitle: "ライセンスに関するご質問",
   faq: [
     {

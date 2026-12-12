@@ -86,6 +86,7 @@ function PricingLayout() {
 }
 
 function TierCard({ tier }: { tier: PricingTier }) {
+  const { lang } = useI18n();
   const { openCheckout } = usePaddleCheckout();
   const navigate = useNavigate();
   const m = useCustomer().purchase;
@@ -163,6 +164,15 @@ function TierCard({ tier }: { tier: PricingTier }) {
         >
           {tier.cta}
         </a>
+      )}
+      {tier.id !== "demo" && (
+        <Link
+          to="/"
+          hash="evaluation"
+          className="mono-label mt-3 inline-flex items-center justify-center rounded-md bg-foreground px-4 py-2.5 text-background transition-opacity hover:opacity-90"
+        >
+          {pricingDict[lang].getLicense}
+        </Link>
       )}
     </div>
   );
