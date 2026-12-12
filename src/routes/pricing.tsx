@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { useState } from "react";
-import { Check, Loader2 } from "lucide-react";
+import { Check, Loader2, X } from "lucide-react";
 import { LanguageProvider, useCustomer, useI18n } from "@/i18n/LanguageProvider";
 import { pricingDict, type PricingTier } from "@/i18n/pricing";
 import { Navbar } from "@/components/site/Navbar";
@@ -139,7 +139,8 @@ function TierCard({ tier }: { tier: PricingTier }) {
           </li>
         ))}
         {tier.excludedFeatures?.map((f) => (
-          <li key={f} className="ml-6.5 text-sm text-muted-foreground">
+          <li key={f} className="flex items-start gap-2.5 text-sm text-muted-foreground">
+            <X aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
             <s>{f}</s>
           </li>
         ))}
