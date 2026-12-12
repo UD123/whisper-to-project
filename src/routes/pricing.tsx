@@ -138,6 +138,12 @@ function TierCard({ tier }: { tier: PricingTier }) {
             <span>{f}</span>
           </li>
         ))}
+        {tier.licenseNotice && (
+          <li className="flex items-start gap-2.5 text-sm">
+            <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+            <span className="text-destructive">{tier.licenseNotice}</span>
+          </li>
+        )}
         {tier.excludedFeatures?.map((f) => (
           <li key={f} className="flex items-start gap-2.5 text-sm text-muted-foreground">
             <X aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
